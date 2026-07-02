@@ -1,0 +1,187 @@
+<section id="products" class="py-24 md:py-32 bg-bg">
+  <div class="container-custom">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+      <div>
+        <span class="text-[11px] font-mono text-fg-light tracking-widest uppercase mb-3 block">PRODUCTS</span>
+        <h2 class="font-display font-semibold text-h1 md:text-5xl tracking-tight text-fg">Selected projects.</h2>
+      </div>
+      <div>
+        <p class="text-fg-light font-mono text-xs md:text-sm">Active builds and live applications.</p>
+      </div>
+    </div>
+
+    <!-- Featured Product Card: AURIC PRO -->
+    <div data-animate-group>
+      <div class="border border-border hover:border-border-strong/50 transition-colors duration-300 rounded-2xl bg-bg p-8 md:p-12 shadow-sm mb-20 opacity-0 product-card relative overflow-hidden" data-animate="fadeup">
+        <!-- Background Grid overlay -->
+        <div class="absolute inset-0 dev-grid-pattern opacity-[0.04] pointer-events-none" aria-hidden="true"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 relative z-10">
+          <!-- Details Left (3/5 cols on large screens) -->
+          <div class="lg:col-span-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success border border-success/30 text-[10px] font-mono font-medium">LIVE</span>
+                <span class="text-fg-light text-xs font-mono">✦ Featured Product</span>
+              </div>
+              <h3 class="font-display font-semibold text-3xl md:text-4xl mb-6 text-fg">AURIC PRO</h3>
+              <p class="text-fg-muted text-sm md:text-base mb-8 leading-relaxed">
+                An automated gold trading assistant that monitors the market and places trades in real-time. It streams live market data, analyzes price trends using multiple AI strategies, and runs completely on its own 24/7 without needing expensive servers.
+              </p>
+            </div>
+            
+            <div class="space-y-6">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-0.5 rounded-full border border-border text-xs font-mono text-fg-light bg-bg-inset">Next.js</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-border text-xs font-mono text-fg-light bg-bg-inset">Trading API</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-border text-xs font-mono text-fg-light bg-bg-inset">Supabase</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-border text-xs font-mono text-fg-light bg-bg-inset">Realtime</span>
+              </div>
+              <a href="https://auric-pro.vercel.app" target="_blank" rel="noopener noreferrer" class="magnetic inline-block px-6 py-3 bg-primary text-on-primary font-mono text-[11px] font-semibold rounded-full hover:bg-fg/90 transition-all duration-200 text-center w-full sm:w-auto shadow-sm">
+                Explore live dashboard →
+              </a>
+            </div>
+          </div>
+
+          <!-- Terminal Mockup Right (2/5 cols on large screens) -->
+          <div class="lg:col-span-2 flex flex-col justify-center">
+            <div class="terminal-window h-[280px] flex flex-col justify-between select-none">
+              <div class="terminal-header">
+                <div class="terminal-dot bg-red-500/80 w-2.5 h-2.5"></div>
+                <div class="terminal-dot bg-yellow-500/80 w-2.5 h-2.5"></div>
+                <div class="terminal-dot bg-green-500/80 w-2.5 h-2.5"></div>
+                <span class="text-[10px] text-zinc-500 font-mono ml-2 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  MT5 Bridge: ACTIVE
+                </span>
+              </div>
+              <div class="terminal-body flex-1 font-mono text-[9px] md:text-[10px] leading-relaxed text-zinc-400 p-4 space-y-1.5 overflow-y-auto" id="auric-terminal-logs">
+                <div class="text-zinc-600">[16:59:02] Init socket client...</div>
+                <div class="text-emerald-400">[16:59:02] Connected XAUUSD datafeed</div>
+                <div class="text-zinc-600">[16:59:03] Bid: 2341.20 | Ask: 2341.35</div>
+                <div class="text-zinc-600">[16:59:05] logic-thread strategy-4 initialized</div>
+                <div class="text-gold font-semibold">[16:59:05] BUY ORDER SUBMITTED: 0.5 lot @ 2341.35</div>
+                <div class="text-emerald-400">[16:59:12] Heartbeat check: OK (ping 12ms)</div>
+                <div class="text-emerald-500 font-semibold">[16:59:15] ORDER SL HIT. P&L: +$142.50</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Product Cards Grid -->
+    <div class="grid md:grid-cols-2 gap-6 md:gap-8" data-animate-group>
+      <!-- Card 1 -->
+      <div class="border border-border hover:border-border-strong/50 transition-colors duration-300 rounded-2xl bg-bg p-8 shadow-sm opacity-0 product-card relative overflow-hidden flex flex-col justify-between" data-animate="fadeup">
+        <div class="absolute inset-0 dev-grid-pattern opacity-[0.04] pointer-events-none" aria-hidden="true"></div>
+        <div>
+          <div class="flex items-center justify-between mb-4 relative z-10">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 text-[10px] font-mono font-medium">BUILDING</span>
+            <span class="text-fg-light/40 text-sm">✦</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl mb-4 relative z-10 text-fg">OutPilot</h3>
+          <p class="text-fg-muted mb-6 leading-relaxed relative z-10 text-xs md:text-sm">
+            A virtual sales assistant that finds potential customers, writes personalized email campaigns based on their profiles, and books meetings on your calendar on autopilot.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Next.js</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">AI Engine</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Supabase</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Resend</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="border border-border hover:border-border-strong/50 transition-colors duration-300 rounded-2xl bg-bg p-8 shadow-sm opacity-0 product-card relative overflow-hidden flex flex-col justify-between" data-animate="fadeup">
+        <div class="absolute inset-0 dev-grid-pattern opacity-[0.04] pointer-events-none" aria-hidden="true"></div>
+        <div>
+          <div class="flex items-center justify-between mb-4 relative z-10">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 text-[10px] font-mono font-medium">BUILDING</span>
+            <span class="text-fg-light/40 text-sm">✦</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl mb-4 relative z-10 text-fg">Signal Agent</h3>
+          <p class="text-fg-muted mb-6 leading-relaxed relative z-10 text-xs md:text-sm">
+            A real-time news tracker that reads financial news, senses market mood, and sends instant trading alerts directly to your Telegram so you never miss a move.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Python</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">NLP API</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Supabase</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Telegram API</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="border border-border hover:border-border-strong/50 transition-colors duration-300 rounded-2xl bg-bg p-8 shadow-sm opacity-0 product-card relative overflow-hidden flex flex-col justify-between" data-animate="fadeup">
+        <div class="absolute inset-0 dev-grid-pattern opacity-[0.04] pointer-events-none" aria-hidden="true"></div>
+        <div>
+          <div class="flex items-center justify-between mb-4 relative z-10">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-500/15 text-zinc-600 border border-zinc-500/30 text-[10px] font-mono font-medium">IDEATING</span>
+            <span class="text-fg-light/40 text-sm">✦</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl mb-4 relative z-10 text-fg">Second Opinion MD</h3>
+          <p class="text-fg-muted mb-6 leading-relaxed relative z-10 text-xs md:text-sm">
+            A friendly AI assistant that translates confusing medical lab results and blood work into simple English, giving you clear questions to ask your doctor at your next visit.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Next.js</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Gemini API</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Supabase</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="border border-border hover:border-border-strong/50 transition-colors duration-300 rounded-2xl bg-bg p-8 shadow-sm opacity-0 product-card relative overflow-hidden flex flex-col justify-between" data-animate="fadeup">
+        <div class="absolute inset-0 dev-grid-pattern opacity-[0.04] pointer-events-none" aria-hidden="true"></div>
+        <div>
+          <div class="flex items-center justify-between mb-4 relative z-10">
+            <span class="px-2.5 py-0.5 rounded-full bg-zinc-500/15 text-zinc-600 border border-zinc-500/30 text-[10px] font-mono font-medium">IDEATING</span>
+            <span class="text-fg-light/40 text-sm">✦</span>
+          </div>
+          <h3 class="font-display font-semibold text-xl mb-4 relative z-10 text-fg">Trip Weaver</h3>
+          <p class="text-fg-muted mb-6 leading-relaxed relative z-10 text-xs md:text-sm">
+            A smart group trip planner that takes the headache out of group travel. Just enter everyone's dates, budgets, and preferences, and it automatically builds a plan that everyone will love.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10">
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Next.js</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Gemini API</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-border text-[11px] font-mono text-fg-light bg-bg-inset">Supabase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Terminal simulator logic script -->
+<script>
+  const terminal = document.getElementById('auric-terminal-logs');
+  if (terminal) {
+    const strategies = ['Gold-Scalp', 'Trend-Rider', 'EMA-Cross', 'HFT-Momentum'];
+    const logLines = [
+      () => `[${new Date().toLocaleTimeString()}] Tick update: bid=${(2340 + Math.random()*15).toFixed(2)} ask=${(2340 + Math.random()*15 + 0.12).toFixed(2)}`,
+      () => `[${new Date().toLocaleTimeString()}] Strategy logic thread checking signals...`,
+      () => `<span class="text-emerald-400">[${new Date().toLocaleTimeString()}] Heartbeat: connection to MT5 active (ping 10ms)</span>`,
+      () => `<span class="text-gold">[${new Date().toLocaleTimeString()}] AI strategy evaluation: ${strategies[Math.floor(Math.random()*strategies.length)]} positive</span>`,
+      () => `<span class="text-emerald-500 font-semibold">[${new Date().toLocaleTimeString()}] TRADE COMPLETED: profit +$${(Math.random()*180 + 35).toFixed(2)}</span>`,
+    ];
+
+    setInterval(() => {
+      const newLine = document.createElement('div');
+      newLine.innerHTML = logLines[Math.floor(Math.random() * logLines.length)]();
+      terminal.appendChild(newLine);
+      
+      // Keep maximum 11 lines of history
+      if (terminal.children.length > 11) {
+        terminal.removeChild(terminal.firstElementChild!);
+      }
+      
+      // Auto scroll to bottom
+      terminal.scrollTop = terminal.scrollHeight;
+    }, 2800);
+  }
+</script>

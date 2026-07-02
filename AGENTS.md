@@ -1,5 +1,7 @@
 ## Development
-
+Always Use:
+- web-design-guidelines, frontend-design, copywriting skills for this project
+- DESIGN.md for this project design
 When starting the dev server, use background mode:
 
 ```

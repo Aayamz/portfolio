@@ -1,17 +1,27 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Products from '../components/Products.astro';
+import Skills from '../components/Skills.astro';
+import IdeaStorm from '../components/IdeaStorm.tsx';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Aayam Soni — AI Developer & Agent Architect"
+  description="AI developer and entrepreneur from Bhopal, India. Building autonomous agentic SaaS products at $0 infra cost using Next.js, Supabase, Groq, and Gemini. Creator of AURIC PRO — autonomous gold trading SaaS."
+  url="https://aayamsoni.dev"
+  image="/og-image.png"
+>
+  <Nav />
+  <main id="main-content">
+    <Hero />
+    <Stats />
+    <Products />
+    <Skills />
+    <IdeaStorm client:only="react" />
+  </main>
+  <Footer />
+</BaseLayout>

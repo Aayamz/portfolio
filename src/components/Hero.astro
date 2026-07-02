@@ -1,0 +1,363 @@
+<section class="min-h-screen flex flex-col justify-between pt-36 pb-0 lg:pb-12 px-6 relative overflow-hidden bg-bg">
+  <!-- Ambient background orbs -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div id="orb-1" class="absolute top-[15%] left-[15%] w-[300px] h-[300px] rounded-full opacity-[0.07] blur-[70px]" style="background: radial-gradient(circle, var(--color-gold) 0%, rgba(212, 168, 71, 0) 70%);"></div>
+    <div id="orb-2" class="absolute bottom-[25%] right-[15%] w-[350px] h-[350px] rounded-full opacity-[0.06] blur-[80px]" style="background: radial-gradient(circle, var(--color-gold) 0%, rgba(212, 168, 71, 0) 70%);"></div>
+  </div>
+
+  <div class="container-custom flex-grow flex items-center justify-center py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center w-full">
+      
+      <!-- Left: Content Column -->
+      <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left" id="hero-text-container">
+        <!-- Rotated Tag badge -->
+        <div class="inline-block mb-6" id="badge-wrapper">
+          <div class="px-4 py-1.5 bg-cream text-fg font-mono text-[13px] rounded-md shadow-sm border border-border inline-flex items-center gap-1.5 -rotate-10 origin-center" id="rotated-badge">
+            Aayam Soni 👋🏼
+          </div>
+        </div>
+
+        <h1 class="font-display font-semibold tracking-tight text-display leading-[1.05] mb-6 text-fg" id="hero-title">
+          <span class="block">I build smart software</span>
+          <span class="block">that runs on<br>
+            <span class="italic text-fg-light relative inline-block">
+              <span id="typed-text" aria-live="polite"></span>
+              <span id="typed-cursor" class="animate-blink ml-0.5" aria-hidden="true">|</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="text-base md:text-lg text-fg-light max-w-xl mx-auto lg:mx-0 mb-10 text-pretty" id="hero-desc">
+          I create automated assistants, virtual workers, and real-time tools that handle repetitive business tasks for you—running 24/7 without the high monthly server costs.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full sm:w-auto" id="hero-actions">
+          <a href="mailto:hello@aayamsoni.dev" class="magnetic w-full sm:w-auto px-8 py-3.5 bg-primary text-on-primary font-mono text-xs font-semibold rounded-full hover:bg-fg/90 transition-all duration-200 text-center shadow-md">
+            Let's build →
+          </a>
+          <a href="#ideastorm" class="magnetic w-full sm:w-auto px-8 py-3.5 bg-cream border border-border text-fg font-mono text-xs font-semibold rounded-full hover:bg-border/40 hover:border-gold/40 transition-all duration-200 text-center group">
+            <span class="inline-block group-hover:animate-pulse">⚡</span> Try IdeaStorm — free
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Image Card (Desktop only) -->
+      <div class="hidden lg:flex lg:col-span-5 justify-center items-center opacity-0" id="hero-img-wrapper">
+        <div class="relative w-full">
+          <div class="bg-bg border border-border rounded-2xl p-4 shadow-md origin-center" id="hero-img-card">
+            <img 
+              src="/neurodivergent-developer.png" 
+              alt="Aayam Soni — The Neurodivergent Developer" 
+              class="w-full h-auto object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-500" 
+            />
+            <div class="mt-4 text-center font-mono text-[11px] text-fg-light select-none">
+              Aayam Soni // The Neurodivergent Developer
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="lg:hidden relative w-full mt-12 overflow-hidden -mx-6" style="width: calc(100% + 3rem);" id="hero-img-mobile-wrapper">
+    <!-- Color layer (always visible underneath) -->
+    <img 
+      src="/neurodivergent-developer.png" 
+      alt="Aayam Soni" 
+      class="w-full h-auto object-cover" 
+    />
+    <!-- Grayscale layer (opacity flickers to reveal color beneath) -->
+    <img 
+      src="/neurodivergent-developer.png" 
+      alt="" 
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover grayscale" 
+      id="hero-img-gray-layer"
+    />
+  </div>
+
+  <!-- Partner/Client Logo Marquee -->
+  <div class="w-full border-t border-border/80 pt-10 pb-4 select-none relative mt-0 lg:mt-16" id="marquee-wrapper">
+    <!-- Fade masks for edges -->
+    <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-bg to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-bg to-transparent z-10 pointer-events-none"></div>
+    
+    <div class="flex overflow-hidden w-full">
+      <div class="flex gap-20 pr-20 animate-marquee shrink-0 items-center justify-around min-w-full">
+        <!-- Vercel -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">VERCEL</span>
+        <!-- Supabase -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">SUPABASE</span>
+        <!-- Stripe -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">STRIPE</span>
+        <!-- GitHub -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">GITHUB</span>
+        <!-- OpenAI -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">OPENAI</span>
+        <!-- Gemini -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">GEMINI</span>
+      </div>
+      <div class="flex gap-20 pr-20 animate-marquee shrink-0 items-center justify-around min-w-full" aria-hidden="true">
+        <!-- Duplicate for loop -->
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">VERCEL</span>
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">SUPABASE</span>
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">STRIPE</span>
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">GITHUB</span>
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">OPENAI</span>
+        <span class="text-xs font-mono text-fg-light/45 tracking-widest uppercase">GEMINI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // --- Typewriter Logic ---
+  const phrases = [
+    "autopilot",
+    "live data feeds",
+    "smart alerts",
+    "real-time sync",
+    "automatic trading",
+    "virtual workers"
+  ];
+
+  const typedText = document.getElementById('typed-text');
+  const typedCursor = document.getElementById('typed-cursor');
+
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let isPaused = false;
+
+  const typeSpeed = 80;
+  const deleteSpeed = 40;
+  const pauseDuration = 2200;
+
+  function type() {
+    if (!typedText || !typedCursor) return;
+
+    const currentPhrase = phrases[phraseIndex];
+
+    if (isDeleting) {
+      typedText.textContent = currentPhrase.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typedText.textContent = currentPhrase.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    let delay = isDeleting ? deleteSpeed : typeSpeed;
+
+    if (!isDeleting && charIndex === currentPhrase.length) {
+      delay = pauseDuration;
+      isDeleting = true;
+      isPaused = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      delay = typeSpeed;
+    }
+
+    setTimeout(type, delay);
+  }
+
+  // --- GSAP Entrance & Ambient Animations ---
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initHeroAnimations() {
+    if (prefersReducedMotion) {
+      const badge = document.getElementById('rotated-badge');
+      if (badge) badge.style.opacity = '1';
+      const imgWrapper = document.getElementById('hero-img-wrapper');
+      if (imgWrapper) imgWrapper.style.opacity = '1';
+      return;
+    }
+
+    // 1. Ambient Floating Orbs
+    gsap.to('#orb-1', {
+      x: 'random(-40, 40)',
+      y: 'random(-40, 40)',
+      duration: 'random(8, 12)',
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+    
+    gsap.to('#orb-2', {
+      x: 'random(-50, 50)',
+      y: 'random(-40, 40)',
+      duration: 'random(9, 14)',
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // 2. Load Timeline
+    const tl = gsap.timeline();
+
+    // Rotated Badge drop in
+    tl.fromTo('#rotated-badge',
+      { y: -120, opacity: 0, rotation: -45 },
+      { y: 0, opacity: 1, rotation: -10, duration: 1.4, ease: 'elastic.out(1, 0.6)' }
+    );
+
+    // Headline Reveal
+    const title = document.getElementById('hero-title');
+    if (title) {
+      const lines = title.querySelectorAll('span:not(#typed-text):not(#typed-cursor)');
+      tl.from(lines, {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out'
+      }, '-=0.9');
+    }
+
+    // Paragraph Reveal
+    tl.from('#hero-desc', {
+      y: 20,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out'
+    }, '-=0.5');
+
+    // CTAs Reveal
+    tl.from('#hero-actions', {
+      y: 20,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out'
+    }, '-=0.6');
+
+    // Image Card Reveal
+    tl.fromTo('#hero-img-wrapper',
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out' },
+      '-=0.8'
+    );
+
+    // Marquee Reveal
+    tl.from('#marquee-wrapper', {
+      y: 30,
+      opacity: 0,
+      duration: 1.0,
+      ease: 'power2.out'
+    }, '-=0.8');
+
+    // 3. Image Interactions
+    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
+
+    if (isMobile) {
+      // Mobile: flicker animation on bottom-bleed image
+      const mobileWrapper = document.getElementById('hero-img-mobile-wrapper');
+      if (mobileWrapper) {
+        // Reveal the mobile image
+        gsap.fromTo(mobileWrapper,
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', delay: 0.3 }
+        );
+      }
+
+      const grayLayer = document.getElementById('hero-img-gray-layer');
+      if (grayLayer) {
+        // Flicker: rapidly pulse the grayscale layer's opacity
+        function flicker() {
+          // Quick dip — color shows through
+          gsap.to(grayLayer, {
+            opacity: 0,
+            duration: 0.06,
+            ease: 'none',
+            onComplete: () => {
+              // Snap back to grayscale
+              gsap.to(grayLayer, {
+                opacity: 1,
+                duration: 0.06,
+                ease: 'none'
+              });
+            }
+          });
+          // Next flicker after 2-6 seconds
+          setTimeout(flicker, 2000 + Math.random() * 4000);
+        }
+        setTimeout(flicker, 3000);
+      }
+    } else {
+      // Desktop: hover tilt effect on card
+      const imgCard = document.getElementById('hero-img-card');
+      const imgWrapper = document.getElementById('hero-img-wrapper');
+
+      if (imgWrapper && imgCard) {
+        gsap.set(imgCard, {
+          rotationZ: 2,
+          transformPerspective: 1000,
+          transformStyle: 'preserve-3d'
+        });
+
+        imgWrapper.addEventListener('mousemove', (e) => {
+          const rect = imgWrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((y - centerY) / centerY) * -12;
+          const rotateY = ((x - centerX) / centerX) * 12;
+          
+          gsap.to(imgCard, {
+            rotationX: rotateX,
+            rotationY: rotateY,
+            rotationZ: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        });
+        
+        imgWrapper.addEventListener('mouseleave', () => {
+          gsap.to(imgCard, {
+            rotationX: 0,
+            rotationY: 0,
+            rotationZ: 2,
+            duration: 0.8,
+            ease: 'elastic.out(1, 0.6)'
+          });
+        });
+      }
+    }
+  }
+
+  // Run
+  if (typedText && typedCursor) {
+    setTimeout(type, 1600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroAnimations);
+  } else {
+    initHeroAnimations();
+  }
+</script>
+
+<style>
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation-play-state: paused;
+    }
+  }
+</style>
