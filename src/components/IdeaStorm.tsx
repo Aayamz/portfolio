@@ -70,10 +70,42 @@ export default function IdeaStorm() {
         }
       );
 
-      const data = await res.json();
-      const raw = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+      let data;
+      try {
+        data = await res.json();
+      } catch (jsonErr) {
+        throw new Error(`Failed to parse response: ${res.statusText || res.status}`);
+      }
+
+      if (!res.ok) {
+        throw new Error(data.error?.message || `API request failed with status ${res.status}`);
+      }
+
+      const candidate = data.candidates?.[0];
+      if (!candidate) {
+        throw new Error('No analysis generated. The content may have been blocked or flagged.');
+      }
+
+      const raw = candidate.content?.parts?.[0]?.text;
+      if (!raw) {
+        throw new Error('Empty response received from the analysis model.');
+      }
+
       const cleaned = raw.replace(/```json|```/g, '').trim();
-      const parsed = JSON.parse(cleaned);
+      const jsonStart = cleaned.indexOf('{');
+      const jsonEnd = cleaned.lastIndexOf('}');
+      if (jsonStart === -1 || jsonEnd === -1 || jsonEnd < jsonStart) {
+        throw new Error('Invalid analysis format received from model.');
+      }
+      const jsonString = cleaned.slice(jsonStart, jsonEnd + 1);
+
+      let parsed;
+      try {
+        parsed = JSON.parse(jsonString);
+      } catch (parseErr) {
+        throw new Error('Failed to parse the analysis result. Please try again.');
+      }
+      
       setResult(parsed);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Analysis failed. Try again.');
