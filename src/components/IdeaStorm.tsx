@@ -74,27 +74,36 @@ try {
           throw new Error('No analysis generated. The content may have been blocked or flagged.');
         }
 
-        const raw = candidate.message?.content;
-      if (!raw) {
-        throw new Error('Empty response received from the analysis model.');
-      }
+        let raw = candidate.message?.content;
+        if (Array.isArray(raw)) {
+          raw = raw.map((part: any) => part.text || part.content || '').join('');
+        }
+        if (typeof raw !== 'string' || !raw.trim()) {
+          raw = candidate.message?.reasoning;
+        }
 
-      const cleaned = raw.replace(/```json|```/g, '').trim();
-      const jsonStart = cleaned.indexOf('{');
-      const jsonEnd = cleaned.lastIndexOf('}');
-      if (jsonStart === -1 || jsonEnd === -1 || jsonEnd < jsonStart) {
-        throw new Error('Invalid analysis format received from model.');
-      }
-      const jsonString = cleaned.slice(jsonStart, jsonEnd + 1);
+        if (!raw || typeof raw !== 'string' || !raw.trim()) {
+          throw new Error('Empty response received from the analysis model.');
+        }
 
-      let parsed;
-      try {
-        parsed = JSON.parse(jsonString);
-      } catch (parseErr) {
-        throw new Error('Failed to parse the analysis result. Please try again.');
-      }
-      
-      setResult(parsed);
+        let cleaned = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+        cleaned = cleaned.replace(/```json|```/g, '').trim();
+
+        const jsonStart = cleaned.indexOf('{');
+        const jsonEnd = cleaned.lastIndexOf('}');
+        if (jsonStart === -1 || jsonEnd === -1 || jsonEnd < jsonStart) {
+          throw new Error('Invalid analysis format received from model.');
+        }
+        const jsonString = cleaned.slice(jsonStart, jsonEnd + 1);
+
+        let parsed;
+        try {
+          parsed = JSON.parse(jsonString);
+        } catch (parseErr) {
+          throw new Error('Failed to parse the analysis result. Please try again.');
+        }
+
+        setResult(parsed);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Analysis failed. Try again.');
     } finally {
