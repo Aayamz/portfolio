@@ -4,6 +4,7 @@ node_modules/
 # Build output
 dist/
 .astro/
+.vercel/
 
 # Environment files
 .env
@@ -30,3 +31,4 @@ coverage/
 # Misc
 *.tgz
 .cache/
+scratch/

@@ -48,45 +48,33 @@ export default function IdeaStorm() {
     setError(null);
     setResult(null);
 
-    try {
-      const apiKey = import.meta.env.PUBLIC_GEMINI_API_KEY;
-      if (!apiKey) {
-        throw new Error('Gemini API key not configured');
-      }
+try {
+        const res = await fetch(
+          '/api/validate',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idea })
+          }
+        );
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `You are a sharp startup analyst. Analyse this startup idea and return ONLY raw JSON — no markdown, no backticks, no explanation.\nIdea: "${idea}"\nReturn exactly: {"name":"2-3 word catchy product name","score":integer 1-10,"verdict":"one punchy verdict line","market":"market size with context","problem":"core pain in 1 sentence","competitors":["c1","c2","c3"],"edge":"unique winning angle","stack":["tech1","tech2","tech3","tech4"],"monetize":"model + price point","risk":"single biggest threat","timeline":"realistic MVP timeline"}`
-              }]
-            }],
-            generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
-          })
+        let data;
+        try {
+          data = await res.json();
+        } catch (jsonErr) {
+          throw new Error(`Failed to parse response: ${res.statusText || res.status}`);
         }
-      );
 
-      let data;
-      try {
-        data = await res.json();
-      } catch (jsonErr) {
-        throw new Error(`Failed to parse response: ${res.statusText || res.status}`);
-      }
+        if (!res.ok) {
+          throw new Error(data.error?.message || `API request failed with status ${res.status}`);
+        }
 
-      if (!res.ok) {
-        throw new Error(data.error?.message || `API request failed with status ${res.status}`);
-      }
+        const candidate = data.choices?.[0];
+        if (!candidate) {
+          throw new Error('No analysis generated. The content may have been blocked or flagged.');
+        }
 
-      const candidate = data.candidates?.[0];
-      if (!candidate) {
-        throw new Error('No analysis generated. The content may have been blocked or flagged.');
-      }
-
-      const raw = candidate.content?.parts?.[0]?.text;
+        const raw = candidate.message?.content;
       if (!raw) {
         throw new Error('Empty response received from the analysis model.');
       }
