@@ -48,62 +48,28 @@ export default function IdeaStorm() {
     setError(null);
     setResult(null);
 
-try {
-        const res = await fetch(
-          '/api/validate',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ idea })
-          }
-        );
-
-        let data;
-        try {
-          data = await res.json();
-        } catch (jsonErr) {
-          throw new Error(`Failed to parse response: ${res.statusText || res.status}`);
+    try {
+      const res = await fetch(
+        '/api/validate',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idea })
         }
+      );
 
-        if (!res.ok) {
-          throw new Error(data.error?.message || `API request failed with status ${res.status}`);
-        }
+      let data;
+      try {
+        data = await res.json();
+      } catch (jsonErr) {
+        throw new Error(`Failed to parse response: ${res.statusText || res.status}`);
+      }
 
-        const candidate = data.choices?.[0];
-        if (!candidate) {
-          throw new Error('No analysis generated. The content may have been blocked or flagged.');
-        }
+      if (!res.ok || !data.success || !data.result) {
+        throw new Error(data.error?.message || `API request failed with status ${res.status}`);
+      }
 
-        let raw = candidate.message?.content;
-        if (Array.isArray(raw)) {
-          raw = raw.map((part: any) => part.text || part.content || '').join('');
-        }
-        if (typeof raw !== 'string' || !raw.trim()) {
-          raw = candidate.message?.reasoning;
-        }
-
-        if (!raw || typeof raw !== 'string' || !raw.trim()) {
-          throw new Error('Empty response received from the analysis model.');
-        }
-
-        let cleaned = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-        cleaned = cleaned.replace(/```json|```/g, '').trim();
-
-        const jsonStart = cleaned.indexOf('{');
-        const jsonEnd = cleaned.lastIndexOf('}');
-        if (jsonStart === -1 || jsonEnd === -1 || jsonEnd < jsonStart) {
-          throw new Error('Invalid analysis format received from model.');
-        }
-        const jsonString = cleaned.slice(jsonStart, jsonEnd + 1);
-
-        let parsed;
-        try {
-          parsed = JSON.parse(jsonString);
-        } catch (parseErr) {
-          throw new Error('Failed to parse the analysis result. Please try again.');
-        }
-
-        setResult(parsed);
+      setResult(data.result);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Analysis failed. Try again.');
     } finally {
