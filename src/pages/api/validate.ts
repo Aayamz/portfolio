@@ -33,7 +33,7 @@ export const POST: APIRoute = async ({ request }) => {
           'X-Title': 'IdeaStorm'
         },
         body: JSON.stringify({
-          model: 'anthropic/claude-3.5-sonnet',
+          model: 'meta-llama/llama-3.1-8b-instruct:free',
           messages: [{
             role: 'user',
             content: `You are a sharp startup analyst. Analyse this startup idea and return ONLY raw JSON — no markdown, no backticks, no explanation.\nIdea: "${idea.trim()}"\nReturn exactly: {"name":"2-3 word catchy product name","score":integer 1-10,"verdict":"one punchy verdict line","market":"market size with context","problem":"core pain in 1 sentence","competitors":["c1","c2","c3"],"edge":"unique winning angle","stack":["tech1","tech2","tech3","tech4"],"monetize":"model + price point","risk":"single biggest threat","timeline":"realistic MVP timeline"}`
