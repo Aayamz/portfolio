@@ -1,38 +1,23 @@
 ---
-interface Project {
-  index: string;
-  name: string;
-  type: string;
-  url: string;
-  displayHost: string;
-  screenshot: string;
-  screenshotAlt: string;
-  frame: 'phone' | 'browser';
-  note?: string;
-  summary: string;
-  forWho: string;
-  hardPart: string;
-  stack: string[];
-}
+const leadProject = {
+  index: '01',
+  name: 'U&',
+  type: 'Realtime web app · Mobile-first PWA',
+  url: 'https://us-gold-eight.vercel.app',
+  displayHost: 'us-gold-eight.vercel.app',
+  screenshot: '/projects/us-mobile.png',
+  screenshotAlt:
+    'U& mobile app screenshot showing the shared Trail memory feed with a Lisbon countdown and photo moments.',
+  summary:
+    'A private companion app for two people — a shared memory trail, daily AI conversation prompts, time-locked capsules, and a swipeable pick deck to decide plans together.',
+  forWho:
+    'Couples who want a quiet, private space built for two instead of group chats and scattered notes.',
+  hardPart:
+    'Keeping state instant between two devices with Supabase realtime, offline IndexedDB caching, and gesture-driven card physics that stay smooth on mobile.',
+  stack: ['Next.js', 'Supabase Realtime', 'IndexedDB', 'PWA'],
+};
 
-const projects: Project[] = [
-  {
-    index: '01',
-    name: 'U&',
-    type: 'Realtime web app · Mobile-first PWA',
-    url: 'https://us-gold-eight.vercel.app',
-    displayHost: 'us-gold-eight.vercel.app',
-    screenshot: '/projects/us-mobile.png',
-    screenshotAlt: 'U& mobile app screenshot showing the shared Trail memory feed with a Lisbon countdown and photo moments.',
-    frame: 'phone',
-    summary:
-      'A private companion app for two people — a shared memory trail, daily AI conversation prompts, time-locked capsules, and a swipeable pick deck to decide plans together.',
-    forWho:
-      'Couples who want a quiet, private space built for two instead of group chats and scattered notes.',
-    hardPart:
-      'Keeping state instant between two devices with Supabase realtime, offline IndexedDB caching, and gesture-driven card physics that stay smooth on mobile.',
-    stack: ['Next.js', 'Supabase Realtime', 'IndexedDB', 'PWA'],
-  },
+const secondaryProjects = [
   {
     index: '02',
     name: 'Student Experience Dashboard',
@@ -40,8 +25,8 @@ const projects: Project[] = [
     url: 'https://techademy-sx.vercel.app',
     displayHost: 'techademy-sx.vercel.app',
     screenshot: '/projects/techademy-sx.png',
-    screenshotAlt: 'Student Experience Dashboard screenshot showing monthly sentiment chart, SLA overdue counters, open grievances by department, and the Needs Attention queue.',
-    frame: 'browser',
+    screenshotAlt:
+      'Student Experience Dashboard screenshot showing monthly sentiment chart, SLA overdue counters, open grievances by department, and the Needs Attention queue.',
     summary:
       'An operations dashboard built for a real education company and used every day by its team. Covers feedback logs, grievance tracking, Student 360 views, insights, and exportable reports.',
     forWho:
@@ -57,8 +42,8 @@ const projects: Project[] = [
     url: 'https://auric-pro.vercel.app',
     displayHost: 'auric-pro.vercel.app',
     screenshot: '/projects/auric-pro.png',
-    screenshotAlt: 'AURIC PRO trading analytics cockpit screenshot showing XAUUSD candlestick chart, sample signals feed, and simulated open positions.',
-    frame: 'browser',
+    screenshotAlt:
+      'AURIC PRO trading analytics cockpit screenshot showing XAUUSD candlestick chart, sample signals feed, and simulated open positions.',
     note: 'Runs on sample data. No live broker is connected and no real orders are placed.',
     summary:
       'A trading analytics cockpit for gold and FX setups. Includes multi-timeframe candlestick charts, signal feeds, strategy cards, risk controls, and a portfolio view.',
@@ -73,9 +58,9 @@ const projects: Project[] = [
 
 <section id="work" class="border-b border-border py-20 sm:py-24 lg:py-28">
   <div class="container-page">
-    <div class="mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="mb-12 sm:mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="font-mono text-xs uppercase tracking-[0.08em] text-gold mb-3">Work</p>
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-fg-subtle mb-3">Work</p>
         <h2
           class="font-display font-semibold tracking-[-0.03em] leading-[1.1] text-fg"
           style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);"
@@ -88,127 +73,182 @@ const projects: Project[] = [
       </p>
     </div>
 
-    <div class="space-y-10 sm:space-y-12">
-      {projects.map((project) => (
-        <article
-          data-reveal
-          class="group rounded-xl border border-border bg-surface overflow-hidden transition-colors duration-200 hover:border-border-strong"
-        >
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <!-- Screenshot Stage -->
-            <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-border bg-[#0e0e11] p-5 sm:p-8 flex items-center justify-center">
-              {project.frame === 'phone' ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} live demo`}
-                  class="block transition-transform duration-300 ease-out group-hover:-translate-y-1"
-                >
-                  <div class="phone-frame mx-auto">
-                    <div class="phone-frame-speaker" aria-hidden="true"></div>
-                    <div class="phone-frame-screen">
-                      <img
-                        src={project.screenshot}
-                        alt={project.screenshotAlt}
-                        loading="eager"
-                        decoding="async"
-                        class="w-full h-full object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                </a>
-              ) : (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} live demo`}
-                  class="block w-full rounded-lg border border-border overflow-hidden bg-bg shadow-2xl transition-transform duration-300 ease-out group-hover:-translate-y-1"
-                >
-                  <div class="flex items-center justify-between border-b border-border bg-[#141417] px-3.5 py-2">
-                    <span class="font-mono text-[11px] text-fg-subtle truncate">
-                      {project.displayHost}
-                    </span>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-gold shrink-0 ml-3">
-                      Live
-                    </span>
-                  </div>
-                  <div class="aspect-[16/10] w-full overflow-hidden bg-bg">
-                    <img
-                      src={project.screenshot}
-                      alt={project.screenshotAlt}
-                      loading="lazy"
-                      decoding="async"
-                      class="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </a>
-              )}
+    <!-- Lead Project: U& (Full-width, dominant visual weight) -->
+    <article
+      class="rounded-xl border border-border bg-surface overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 mb-8"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-border bg-[#0e0e11] px-6 py-12 sm:px-12 sm:py-16 lg:py-20 flex items-center justify-center">
+          <a
+            href={leadProject.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${leadProject.name} live demo`}
+            class="project-image-reveal block w-full max-w-[300px] sm:max-w-[320px]"
+          >
+            <div class="phone-frame">
+              <div class="phone-frame-speaker" aria-hidden="true"></div>
+              <div class="phone-frame-screen">
+                <img
+                  src={leadProject.screenshot}
+                  alt={leadProject.screenshotAlt}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="lg:col-span-6 p-7 sm:p-10 lg:p-14 flex flex-col justify-between gap-8">
+          <div class="space-y-6">
+            <p class="font-mono text-xs text-fg-subtle">
+              {leadProject.index} / {leadProject.type}
+            </p>
+
+            <div>
+              <h3
+                class="font-display font-semibold tracking-[-0.03em] leading-[1.08] text-fg"
+                style="font-size: clamp(1.875rem, 3.2vw, 2.75rem);"
+              >
+                {leadProject.name}
+              </h3>
+              <p class="mt-4 text-base leading-relaxed text-fg-muted max-w-lg">
+                {leadProject.summary}
+              </p>
             </div>
 
-            <!-- Copy Column -->
-            <div class="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7">
-              <div class="space-y-5">
-                <div class="flex items-center justify-between gap-3">
-                  <span class="font-mono text-xs text-fg-subtle">
-                    {project.index} / {project.type}
+            <dl class="space-y-5 border-t border-border pt-6 text-[15px]">
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.07em] text-fg-subtle mb-1">
+                  Who it was for
+                </dt>
+                <dd class="text-fg-muted leading-relaxed">{leadProject.forWho}</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-[0.07em] text-fg-subtle mb-1">
+                  The hard part
+                </dt>
+                <dd class="text-fg-muted leading-relaxed">{leadProject.hardPart}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="space-y-5 pt-4 border-t border-border">
+            <div class="flex flex-wrap gap-1.5">
+              {leadProject.stack.map((item) => (
+                <span class="rounded border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-fg-subtle">
+                  {item}
+                </span>
+              ))}
+            </div>
+
+            <a
+              href={leadProject.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-fg px-5 py-3 font-mono text-xs font-medium text-bg hover:bg-fg/90 transition-colors"
+            >
+              <span>Live demo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Supporting Pair: Student Experience Dashboard & AURIC PRO -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {secondaryProjects.map((project) => (
+        <article
+          class="rounded-xl border border-border bg-surface overflow-hidden flex flex-col justify-between transition-transform duration-200 ease-out hover:-translate-y-0.5"
+        >
+          <div>
+            <!-- Browser Bar + Screenshot -->
+            <div class="border-b border-border bg-[#0e0e11] p-4 sm:p-5">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.name} live demo`}
+                class="project-image-reveal block w-full rounded-lg border border-border overflow-hidden bg-bg"
+              >
+                <div class="flex items-center justify-between border-b border-border bg-[#141417] px-3 py-1.5">
+                  <span class="font-mono text-[10px] text-fg-subtle truncate">
+                    {project.displayHost}
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-fg-subtle shrink-0 ml-3">
+                    Live
                   </span>
                 </div>
-
-                <div>
-                  <h3
-                    class="font-display font-semibold tracking-[-0.025em] leading-[1.15] text-fg"
-                    style="font-size: clamp(1.375rem, 2.2vw, 1.875rem);"
-                  >
-                    {project.name}
-                  </h3>
-                  <p class="mt-3 text-[15px] leading-relaxed text-fg-muted">
-                    {project.summary}
-                  </p>
-                  {project.note && (
-                    <p class="mt-3 rounded-md border border-gold-border bg-gold-dim px-3 py-2 font-mono text-[11px] leading-relaxed text-fg">
-                      {project.note}
-                    </p>
-                  )}
+                <div class="aspect-[16/10] w-full overflow-hidden bg-bg">
+                  <img
+                    src={project.screenshot}
+                    alt={project.screenshotAlt}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-top"
+                  />
                 </div>
-
-                <dl class="space-y-4 border-t border-border pt-5 text-sm">
-                  <div>
-                    <dt class="font-mono text-[11px] uppercase tracking-[0.07em] text-fg-subtle mb-1">
-                      Who it was for
-                    </dt>
-                    <dd class="text-fg-muted leading-relaxed">{project.forWho}</dd>
-                  </div>
-                  <div>
-                    <dt class="font-mono text-[11px] uppercase tracking-[0.07em] text-fg-subtle mb-1">
-                      The hard part
-                    </dt>
-                    <dd class="text-fg-muted leading-relaxed">{project.hardPart}</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div class="space-y-4 pt-2 border-t border-border">
-                <div class="flex flex-wrap gap-1.5">
-                  {project.stack.map((item) => (
-                    <span class="rounded border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-fg-subtle">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-fg px-4 py-2.5 font-mono text-xs font-medium text-bg hover:bg-gold hover:text-bg transition-colors"
-                >
-                  <span>Live demo</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+              </a>
             </div>
+
+            <!-- Copy -->
+            <div class="p-6 space-y-4">
+              <p class="font-mono text-[11px] text-fg-subtle">
+                {project.index} / {project.type}
+              </p>
+
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-fg">
+                  {project.name}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-fg-muted">
+                  {project.summary}
+                </p>
+                {project.note && (
+                  <p class="mt-3 rounded-md border border-border-strong bg-bg px-3 py-2 font-mono text-[11px] leading-relaxed text-fg">
+                    {project.note}
+                  </p>
+                )}
+              </div>
+
+              <dl class="space-y-3 border-t border-border pt-4 text-[13px]">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.07em] text-fg-subtle mb-0.5">
+                    Who it was for
+                  </dt>
+                  <dd class="text-fg-muted leading-relaxed">{project.forWho}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-[0.07em] text-fg-subtle mb-0.5">
+                    The hard part
+                  </dt>
+                  <dd class="text-fg-muted leading-relaxed">{project.hardPart}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              {project.stack.map((item) => (
+                <span class="rounded border border-border bg-bg px-2 py-0.5 font-mono text-[10px] text-fg-subtle">
+                  {item}
+                </span>
+              ))}
+            </div>
+
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border border-border-strong bg-bg px-3.5 py-2 font-mono text-xs font-medium text-fg hover:bg-fg hover:text-bg transition-colors"
+            >
+              <span>Live demo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
       ))}

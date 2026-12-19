@@ -12,6 +12,9 @@
   --color-gold: #d4a847;
   --color-gold-dim: rgba(212, 168, 71, 0.14);
   --color-gold-border: rgba(212, 168, 71, 0.35);
+  --color-ink-light: #3f3f46;
+  --color-ink-subtle: #52525b;
+  --color-border-light: #d6d3cb;
   --color-error: #f87171;
   --color-success: #4ade80;
 
@@ -101,10 +104,6 @@
     border-radius: 9999px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-gold);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -119,7 +118,7 @@
 
 .container-page {
   width: 100%;
-  max-width: 72rem; /* 1152px */
+  max-width: 72rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
@@ -140,42 +139,42 @@
   }
 }
 
-/* Purposeful, restrained reveal animation */
-[data-reveal] {
+/* Motion: slight rise and fade on project images only */
+.project-image-reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-reveal].is-visible {
+.project-image-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
+  .project-image-reveal {
     opacity: 1;
     transform: none;
   }
 }
 
-/* Phone bezel for U& mobile screenshot */
+/* Phone bezel */
 .phone-frame {
   position: relative;
   width: 100%;
-  max-width: 268px;
-  border-radius: 2.25rem;
+  border-radius: 2.5rem;
   background: #0d0d10;
-  padding: 10px;
+  padding: 11px;
   border: 1px solid #2e2e34;
   box-shadow:
-    0 24px 60px -20px rgba(0, 0, 0, 0.75),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    0 32px 80px -24px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 .phone-frame-screen {
-  border-radius: 1.65rem;
+  border-radius: 1.85rem;
   overflow: hidden;
   background: #0a0a0b;
   aspect-ratio: 1 / 2;
@@ -183,11 +182,11 @@
 
 .phone-frame-speaker {
   position: absolute;
-  top: 16px;
+  top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: 64px;
-  height: 16px;
+  width: 74px;
+  height: 18px;
   border-radius: 9999px;
   background: #060608;
   z-index: 2;

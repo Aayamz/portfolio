@@ -93,7 +93,7 @@ const jsonLd = {
 
     <script is:inline>
       (() => {
-        const items = document.querySelectorAll('[data-reveal]');
+        const items = document.querySelectorAll('.project-image-reveal');
         if (!items.length) return;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduced || !('IntersectionObserver' in window)) {
@@ -109,7 +109,7 @@ const jsonLd = {
               }
             }
           },
-          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
         );
         items.forEach((el) => observer.observe(el));
       })();

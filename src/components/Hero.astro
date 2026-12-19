@@ -1,44 +1,74 @@
-<section id="top" class="border-b border-border pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+<section
+  id="top"
+  class="relative overflow-hidden border-b border-border pt-12 sm:pt-16 lg:pt-20 pb-0 lg:pb-0"
+>
   <div class="container-page">
-    <div class="max-w-3xl">
-      <p class="mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.08em] text-fg-muted">
-        <span class="h-2 w-2 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
-        <span>Aayam Soni · Full-Stack Developer</span>
-      </p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-12 lg:gap-8">
+      <!-- Left: Copy -->
+      <div class="lg:col-span-7 pb-0 lg:pb-24 xl:pb-28">
+        <p class="mb-6 font-mono text-xs uppercase tracking-[0.08em] text-fg-subtle">
+          Aayam Soni · Full-Stack Developer
+        </p>
 
-      <h1
-        class="font-display font-semibold tracking-[-0.04em] leading-[1.04] text-fg text-balance"
-        style="font-size: clamp(2.25rem, 6vw, 4.25rem);"
-      >
-        I build web apps, dashboards, and AI tools for small teams.
-      </h1>
+        <h1
+          class="font-display font-semibold tracking-[-0.04em] leading-[1.03] text-fg"
+          style="font-size: clamp(2.5rem, 5.8vw, 4.75rem);"
+        >
+          I build web apps, dashboards, and AI tools
+          <span class="block text-gold">for small teams.</span>
+        </h1>
 
-      <p class="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-fg-muted text-pretty">
-        Internal operations systems, client-facing web apps, and practical AI workflows — scoped plainly, wired to your real data, and shipped ready to use every day.
-      </p>
+        <p class="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-fg-muted text-pretty">
+          Internal operations systems, client-facing web apps, and practical AI workflows — scoped plainly, wired to your real data, and shipped ready to use every day.
+        </p>
 
-      <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+          <a
+            href="https://wa.me/917000161770"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-md bg-fg px-5 py-3 font-mono text-[13px] font-medium text-bg hover:bg-fg/90 transition-colors"
+          >
+            Message on WhatsApp
+          </a>
+
+          <a
+            href="mailto:aayamsss@gmail.com"
+            class="inline-flex items-center justify-center rounded-md border border-border-strong bg-surface px-5 py-3 font-mono text-[13px] font-medium text-fg hover:border-fg-muted transition-colors"
+          >
+            aayamsss@gmail.com
+          </a>
+
+          <a
+            href="#work"
+            class="inline-flex items-center justify-center px-2 py-3 font-mono text-[13px] text-fg-muted hover:text-fg transition-colors sm:ml-2"
+          >
+            See 3 live projects ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Right (Desktop) / Below (Mobile): U& phone frame, large & intentionally cropped -->
+      <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
         <a
-          href="https://wa.me/917000161770"
+          href="https://us-gold-eight.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-md bg-fg px-5 py-3 font-mono text-[13px] font-medium text-bg hover:bg-fg/90 transition-colors"
+          aria-label="Open U& live demo"
+          class="block w-[320px] sm:w-[360px] lg:w-[490px] xl:w-[540px] shrink-0 lg:translate-x-[38%] xl:translate-x-[44%] -mb-[380px] sm:-mb-[430px] lg:-mb-[310px] xl:-mb-[360px]"
         >
-          Message on WhatsApp
-        </a>
-
-        <a
-          href="mailto:aayamsss@gmail.com"
-          class="inline-flex items-center justify-center rounded-md border border-border-strong bg-surface px-5 py-3 font-mono text-[13px] font-medium text-fg hover:border-gold hover:text-gold transition-colors"
-        >
-          aayamsss@gmail.com
-        </a>
-
-        <a
-          href="#work"
-          class="inline-flex items-center justify-center px-2 py-3 font-mono text-[13px] text-fg-muted hover:text-gold transition-colors sm:ml-2"
-        >
-          See 3 live projects ↓
+          <div class="phone-frame">
+            <div class="phone-frame-speaker" aria-hidden="true"></div>
+            <div class="phone-frame-screen">
+              <img
+                src="/projects/us-mobile.png"
+                alt="U& private companion app for two showing the shared memory trail and countdown."
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
         </a>
       </div>
     </div>
