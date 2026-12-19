@@ -5,50 +5,46 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  url?: string;
 }
 
+const SITE_URL = 'https://aayamsoni.vercel.app';
+
 const {
-  title = "Aayam Soni — AI Developer & Agent Architect",
-  description = "AI developer and entrepreneur from Bhopal, India. Building autonomous agentic SaaS products at $0 infra cost using Next.js, Supabase, Groq, and Gemini. Creator of AURIC PRO — autonomous gold trading SaaS.",
-  image = "/og-image.png",
-  url = "https://aayamsoni.dev",
+  title = 'Aayam Soni — Full-Stack Developer',
+  description = 'Full-stack developer building web apps, dashboards, AI tools, and internal systems for small teams. Live demos: U&, Student Experience Dashboard, and AURIC PRO.',
+  image = '/og-image.svg',
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, "https://aayamsoni.dev").toString();
-const ogImageUrl = new URL(image, "https://aayamsoni.dev").toString();
+const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).toString();
+const ogImageUrl = new URL(image, SITE_URL).toString();
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Aayam Soni",
-  url: "https://aayamsoni.dev",
-  jobTitle: "AI Developer & Agent Architect",
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Aayam Soni',
+  url: SITE_URL,
+  email: 'mailto:aayamsss@gmail.com',
+  telephone: '+917000161770',
+  jobTitle: 'Full-Stack Developer',
   address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bhopal",
-    addressCountry: "IN",
+    '@type': 'PostalAddress',
+    addressLocality: 'Bhopal',
+    addressCountry: 'IN',
   },
   sameAs: [
-    "https://twitter.com/aayamsoni",
-    "https://github.com/Aayamz",
-    "https://linkedin.com/in/aayamsoni",
+    'https://github.com/Aayamz',
+    'https://linkedin.com/in/aayam',
   ],
   knowsAbout: [
-    "AI Development",
-    "Agentic SaaS",
-    "Next.js",
-    "Supabase",
-    "Groq",
-    "Gemini API",
-    "Autonomous Agents",
-    "Trading Bots",
+    'Web Applications',
+    'Internal Dashboards',
+    'AI Tools',
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Supabase',
+    'Astro',
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "Aayam Soni",
-    url: "https://aayamsoni.dev",
-  },
 };
 ---
 
@@ -63,23 +59,19 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="AI developer, agentic SaaS, Next.js, Supabase, autonomous agents, Bhopal India, gold trading bot, AI agent architect" />
     <meta name="author" content="Aayam Soni" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a0a0b" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Aayam Soni" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@aayamsoni" />
-    <meta name="twitter:creator" content="@aayamsoni" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -89,26 +81,38 @@ const jsonLd = {
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <script is:inline>
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-    </script>
   </head>
-  <body class="font-body antialiased">
-    <div id="cursor-dot" class="hidden md:block"></div>
-    <div id="cursor-ring" class="hidden md:block"></div>
+  <body>
     <slot />
 
-    <script>
-      import '../scripts/gsap-init.ts';
-      import '../scripts/cursor.ts';
+    <script is:inline>
+      (() => {
+        const items = document.querySelectorAll('[data-reveal]');
+        if (!items.length) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        items.forEach((el) => observer.observe(el));
+      })();
     </script>
   </body>
 </html>

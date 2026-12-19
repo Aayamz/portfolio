@@ -1,168 +1,34 @@
-<nav class="fixed top-0 left-0 right-0 z-[300] h-[64px] transition-all duration-300 ease-out" data-nav>
-  <div class="container-custom h-full flex items-center justify-between">
-    <a href="/" class="font-display font-semibold text-lg text-fg tracking-tight magnetic" aria-label="Aayam Soni - Home">
-      aayam.
+<header class="sticky top-0 z-50 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+  <div class="container-page flex h-16 items-center justify-between">
+    <a href="#top" class="font-display text-[15px] font-semibold tracking-tight text-fg">
+      Aayam Soni
     </a>
 
-    <!-- Center Nav Links -->
-    <div class="hidden md:flex items-center gap-4 text-xs font-mono font-medium text-fg-light">
-      <a href="#products" class="hover:text-fg transition-colors">Products</a>
-      <span class="text-border-strong/40 select-none">/</span>
-      <a href="#skills" class="hover:text-fg transition-colors">Services</a>
-      <span class="text-border-strong/40 select-none">/</span>
-      <a href="#ideastorm" class="hover:text-fg transition-colors">IdeaStorm</a>
-    </div>
-
-    <!-- Right Actions: Email Copy, CV, Socials -->
-    <div class="hidden md:flex items-center gap-3">
-      <!-- Email Copy Pill -->
-      <div class="flex items-center gap-1.5 px-3 py-1 bg-cream rounded-full border border-border text-[11px] font-mono text-fg-muted select-none" id="email-pill">
-        <span class="select-all" id="email-text">hello@aayamsoni.dev</span>
-        <button class="hover:text-fg transition-colors p-0.5" id="copy-email-btn" aria-label="Copy email">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-2.5 h-2.5" id="copy-icon">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-2.5 h-2.5 hidden" id="check-icon">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </button>
-      </div>
-
-      <!-- CV Button -->
-      <a href="/resume.pdf" class="px-3.5 py-1 bg-cream hover:bg-border/60 border border-border rounded-full text-[11px] font-mono text-fg-muted transition-colors duration-200">
-        CV
+    <nav class="flex items-center gap-5 sm:gap-7" aria-label="Primary">
+      <a
+        href="#work"
+        class="hidden sm:inline-block font-mono text-xs text-fg-muted hover:text-fg transition-colors"
+      >
+        Work
       </a>
-
-      <!-- Slashed Social Links -->
-      <div class="flex items-center gap-1.5 text-[11px] text-fg-light font-mono ml-1">
-        <a href="https://twitter.com/aayamsoni" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">X</a>
-        <span class="text-border-strong/40 select-none">/</span>
-        <a href="https://github.com/Aayamz" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">GitHub</a>
-        <span class="text-border-strong/40 select-none">/</span>
-        <a href="https://linkedin.com/in/aayamsoni" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">LinkedIn</a>
-      </div>
-    </div>
-
-    <button
-      class="md:hidden magnetic p-2 rounded-md hover:bg-border"
-      aria-label="Menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      id="menu-toggle"
-    >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-fg">
-        <line x1="3" y1="6" x2="21" y2="6" />
-        <line x1="3" y1="12" x2="21" y2="12" />
-        <line x1="3" y1="18" x2="21" y2="18" />
-      </svg>
-    </button>
+      <a
+        href="#process"
+        class="hidden sm:inline-block font-mono text-xs text-fg-muted hover:text-fg transition-colors"
+      >
+        Process
+      </a>
+      <a
+        href="#ideastorm"
+        class="hidden sm:inline-block font-mono text-xs text-fg-muted hover:text-fg transition-colors"
+      >
+        IdeaStorm
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center rounded-md border border-border-strong bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-fg hover:border-gold hover:text-gold transition-colors"
+      >
+        Contact
+      </a>
+    </nav>
   </div>
-</nav>
-
-<!-- Mobile Menu (outside nav to avoid backdrop-filter containing block) -->
-<div id="mobile-menu" class="md:hidden fixed inset-0 top-[64px] z-[299] flex flex-col items-center py-12 gap-8 translate-y-[-100%] opacity-0 pointer-events-none transition-all duration-500 ease-out" role="navigation" aria-label="Mobile menu" style="background: #ffffff;">
-    <a href="#products" class="text-lg font-mono font-medium text-fg hover:text-fg-light transition-colors">Products</a>
-    <a href="#skills" class="text-lg font-mono font-medium text-fg hover:text-fg-light transition-colors">Services</a>
-    <a href="#ideastorm" class="text-lg font-mono font-medium text-fg hover:text-fg-light transition-colors">IdeaStorm</a>
-    
-    <div class="flex flex-col items-center gap-4 mt-6">
-      <div class="flex items-center gap-2 px-4 py-2 bg-cream rounded-full border border-border text-xs font-mono text-fg-muted" id="mobile-email-pill">
-        <span>hello@aayamsoni.dev</span>
-      </div>
-      <a href="/resume.pdf" class="px-6 py-2 bg-cream hover:bg-border/60 border border-border rounded-full text-xs font-mono text-fg-muted transition-colors duration-200">
-        Download CV
-      </a>
-      <div class="flex gap-4 text-xs font-mono text-fg-light mt-4">
-        <a href="https://twitter.com/aayamsoni" target="_blank" rel="noopener noreferrer">X</a>
-        <span>/</span>
-        <a href="https://github.com/Aayamz" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span>/</span>
-        <a href="https://linkedin.com/in/aayamsoni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </div>
-</div>
-
-<script>
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  let isMenuOpen = false;
-
-  menuToggle?.addEventListener('click', () => {
-    isMenuOpen = !isMenuOpen;
-    menuToggle?.setAttribute('aria-expanded', isMenuOpen.toString());
-
-    if (isMenuOpen) {
-      mobileMenu?.classList.remove('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
-      mobileMenu?.classList.add('translate-y-0', 'opacity-100');
-      document.body.style.overflow = 'hidden';
-    } else {
-      mobileMenu?.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
-      mobileMenu?.classList.remove('translate-y-0', 'opacity-100');
-      document.body.style.overflow = '';
-    }
-  });
-
-  mobileMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      isMenuOpen = false;
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      mobileMenu?.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
-      mobileMenu?.classList.remove('translate-y-0', 'opacity-100');
-      document.body.style.overflow = '';
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isMenuOpen) {
-      isMenuOpen = false;
-      menuToggle?.setAttribute('aria-expanded', 'false');
-      mobileMenu?.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
-      mobileMenu?.classList.remove('translate-y-0', 'opacity-100');
-      document.body.style.overflow = '';
-    }
-  });
-
-  // Copy Email Functionality
-  const copyBtn = document.getElementById('copy-email-btn');
-  const copyIcon = document.getElementById('copy-icon');
-  const checkIcon = document.getElementById('check-icon');
-  const emailText = document.getElementById('email-text');
-
-  copyBtn?.addEventListener('click', () => {
-    if (!emailText) return;
-    navigator.clipboard.writeText(emailText.textContent || 'hello@aayamsoni.dev')
-      .then(() => {
-        // Toggle icons
-        copyIcon?.classList.add('hidden');
-        checkIcon?.classList.remove('hidden');
-        
-        // Reset after 2 seconds
-        setTimeout(() => {
-          copyIcon?.classList.remove('hidden');
-          checkIcon?.classList.add('hidden');
-        }, 2000);
-      })
-      .catch((err) => {
-        console.error('Failed to copy text: ', err);
-      });
-  });
-</script>
-
-<style is:global>
-  nav {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(236, 235, 234, 0.5);
-  }
-
-  nav.scrolled {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--color-border);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.01);
-  }
-</style>
+</header>

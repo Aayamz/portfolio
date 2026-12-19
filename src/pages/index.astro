@@ -2,26 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
-import Stats from '../components/Stats.astro';
 import Products from '../components/Products.astro';
-import Skills from '../components/Skills.astro';
+import Process from '../components/Process.astro';
 import IdeaStorm from '../components/IdeaStorm.tsx';
 import Footer from '../components/Footer.astro';
 ---
 
 <BaseLayout
-  title="Aayam Soni — AI Developer & Agent Architect"
-  description="AI developer and entrepreneur from Bhopal, India. Building autonomous agentic SaaS products at $0 infra cost using Next.js, Supabase, Groq, and Gemini. Creator of AURIC PRO — autonomous gold trading SaaS."
-  url="https://aayamsoni.dev"
-  image="/og-image.png"
+  title="Aayam Soni — Full-Stack Developer"
+  description="Full-stack developer building web apps, dashboards, AI tools, and internal systems for small teams. Click into three live demos: U&, Student Experience Dashboard, and AURIC PRO."
 >
   <Nav />
   <main id="main-content">
     <Hero />
-    <Stats />
     <Products />
-    <Skills />
-    <IdeaStorm client:only="react" />
+    <Process />
+    <IdeaStorm client:visible />
   </main>
   <Footer />
 </BaseLayout>

@@ -124,7 +124,7 @@ export const POST: APIRoute = async ({ request }) => {
             headers: {
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${apiKey}`,
-              'HTTP-Referer': 'https://aayamsoni.dev',
+              'HTTP-Referer': 'https://aayamsoni.vercel.app',
               'X-Title': 'IdeaStorm'
             },
             body: JSON.stringify({

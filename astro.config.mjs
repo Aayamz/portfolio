@@ -8,7 +8,7 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://aayamsoni.dev',
+  site: 'https://aayamsoni.vercel.app',
   output: 'static',
   adapter: vercel(),
   vite: {

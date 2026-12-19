@@ -1,45 +1,52 @@
-<footer class="border-t border-border/80 py-20 bg-bg">
-  <div class="container-custom flex flex-col items-center text-center">
-    
+---
+import ContactBar from './ContactBar.tsx';
+---
 
-
-    <!-- Title Call-To-Action -->
-    <h2 class="font-display font-semibold text-3xl md:text-4xl text-fg mb-8 tracking-tight max-w-md">
-      Tell me about your next project.
-    </h2>
-
-    <!-- Contact Pills -->
-    <div class="flex items-center gap-4 mb-16">
-      <a 
-        href="mailto:hello@aayamsoni.dev" 
-        class="magnetic px-6 py-2.5 bg-primary text-on-primary font-mono text-xs font-semibold rounded-full hover:bg-fg/90 transition-all duration-200 shadow-sm"
+<footer id="contact" class="py-20 sm:py-24 bg-bg">
+  <div class="container-page">
+    <div data-reveal>
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-gold mb-3">Contact</p>
+      <h2
+        class="font-display font-semibold tracking-[-0.03em] leading-[1.1] text-fg max-w-xl"
+        style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);"
       >
-        Email Me
-      </a>
-      <a 
-        href="https://wa.me/919999999999" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="magnetic px-6 py-2.5 bg-cream border border-border text-fg font-mono text-xs font-semibold rounded-full hover:bg-border/40 transition-all duration-200 shadow-sm"
-      >
-        WhatsApp
-      </a>
+        Have something to build? Message me directly.
+      </h2>
+      <p class="mt-4 max-w-lg text-[15px] leading-relaxed text-fg-muted">
+        Fastest reply is on WhatsApp. Send a short note on what your team needs and I will respond with whether it is a good fit and a realistic timeline.
+      </p>
+
+      <ContactBar client:load />
     </div>
 
-    <!-- Divider & Bottom Info -->
-    <div class="border-t border-border w-full pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-fg-light">
-      <div>
-        <p>© 2026 Aayam Soni. All rights reserved.</p>
-      </div>
-
-      <div class="flex items-center gap-1.5">
-        <a href="https://twitter.com/aayamsoni" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">X</a>
-        <span class="text-border-strong/40 select-none">/</span>
-        <a href="https://github.com/Aayamz" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">GitHub</a>
-        <span class="text-border-strong/40 select-none">/</span>
-        <a href="https://linkedin.com/in/aayamsoni" target="_blank" rel="noopener noreferrer" class="hover:text-fg transition-colors">LinkedIn</a>
+    <div class="mt-16 border-t border-border pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-xs text-fg-subtle">
+      <p>© 2026 Aayam Soni · Bhopal, India</p>
+      <div class="flex items-center gap-5">
+        <a
+          href="https://linkedin.com/in/aayam"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-fg transition-colors"
+        >
+          LinkedIn ↗
+        </a>
+        <a
+          href="https://github.com/Aayamz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-fg transition-colors"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href="https://wa.me/917000161770"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-fg transition-colors"
+        >
+          WhatsApp ↗
+        </a>
       </div>
     </div>
-
   </div>
 </footer>
