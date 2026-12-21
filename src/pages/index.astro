@@ -1,23 +1,732 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Products from '../components/Products.astro';
-import Videos from '../components/Videos.astro';
-import Process from '../components/Process.astro';
-import Footer from '../components/Footer.astro';
+import '../styles/portfolio.css';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+type Project = {
+  key: string;
+  name: string;
+  line: string;
+  url: string;
+  shot: string;
+  shots?: string[];
+  glow: string;
+  portrait?: boolean;
+};
+
+const PROJECTS: Project[] = [
+  {
+    key: 'u',
+    name: 'U&',
+    line: 'A private app for two: shared moments, countdowns and daily prompts, synced live.',
+    url: 'https://us-gold-eight.vercel.app',
+    shot: '/projects/us-mobile.png',
+    shots: ['/projects/us-mobile.png', '/projects/us-mobile.png'],
+    glow: '#E0765F',
+    portrait: true,
+  },
+  {
+    key: 'sx',
+    name: 'SX Tracker',
+    line: 'Student feedback logged, triaged and reported from one workspace.',
+    url: 'https://techademy-sx.vercel.app',
+    shot: '/projects/techademy-sx.png',
+    glow: '#D8B76A',
+  },
+  {
+    key: 'auric',
+    name: 'AURIC PRO',
+    line: 'A trading cockpit: live price relay, simulated signals and risk controls.',
+    url: 'https://auric-pro.vercel.app/app/dashboard',
+    shot: '/projects/auric-pro.png',
+    glow: '#C98B3C',
+  },
+];
+
+type WorkItem = {
+  key: string;
+  num: string;
+  kind: string;
+  name: string;
+  url: string;
+  cta: string;
+  note?: string;
+  shot: string;
+  shotKind: 'phone' | 'wide';
+  alt: string;
+  summary: string;
+  who: string;
+  hard: string;
+  stack: string[];
+};
+
+const WORK: WorkItem[] = [
+  {
+    key: 'u',
+    num: '01',
+    kind: 'Realtime web app · Mobile-first PWA',
+    name: 'U&',
+    url: 'https://us-gold-eight.vercel.app',
+    cta: 'Open U& live',
+    note: 'Demo space, sample data',
+    shot: '/projects/us-mobile.png',
+    shotKind: 'phone',
+    alt: 'U& demo Pick Deck: a wood-fired pizza card with like and pass buttons, under the app demo bar.',
+    summary:
+      'A private companion app for two people: a shared memory trail, daily AI conversation prompts, time-locked capsules, and a swipeable deck for deciding plans together.',
+    who: 'Couples who want a quiet, private space built for two instead of group chats and scattered notes.',
+    hard: 'Keeping state instant between two devices with Supabase realtime and offline IndexedDB caching, while gesture-driven card physics stay smooth on a phone.',
+    stack: ['Next.js', 'Supabase Realtime', 'IndexedDB', 'PWA'],
+  },
+  {
+    key: 'sx',
+    num: '02',
+    kind: 'Internal operations tool',
+    name: 'SX Tracker',
+    url: 'https://techademy-sx.vercel.app',
+    cta: 'Open the demo build',
+    note: 'Public demo, sample data',
+    shot: '/projects/techademy-sx.png',
+    shotKind: 'wide',
+    alt: 'SX Tracker dashboard running on its sample data: feedback and grievance counters above a sentiment-by-month chart.',
+    summary:
+      'An operations dashboard built for a real education company and used daily by its team during the engagement: feedback logs, grievance tracking, Student 360 views, insights, and exportable reports.',
+    who: 'Operations, support and leadership teams tracking learner sentiment and SLA breaches across departments.',
+    hard: 'Modelling strict closing-rule checks, SLA overdue calculations and Excel exports around how the team already works, without slowing down daily triage.',
+    stack: ['React', 'TypeScript', 'Tailwind v4', 'cmdk', 'Vaul'],
+  },
+  {
+    key: 'auric',
+    num: '03',
+    kind: 'Trading analytics cockpit · Sample data',
+    name: 'AURIC PRO',
+    url: 'https://auric-pro.vercel.app/app/dashboard',
+    cta: 'Open AURIC PRO live',
+    note: 'No broker connected',
+    shot: '/projects/auric-pro.png',
+    shotKind: 'wide',
+    alt: 'AURIC PRO cockpit with a XAUUSD candlestick chart, signal feed and simulated positions.',
+    summary:
+      'A trading analytics cockpit for gold and FX setups: multi-timeframe candlestick charts, signal feeds, strategy cards, risk controls and a portfolio view. It runs on sample data; no broker is connected and no orders are placed.',
+    who: 'Traders and small desks who want charts, setup filters and risk checks in one clear workspace.',
+    hard: 'Making simulated market ticks, chart overlays and deterministic backtest curves feel responsive in the browser with no live backend.',
+    stack: ['Next.js', 'TypeScript', 'WebSocket', 'Supabase'],
+  },
+];
+
+const PROCESS = [
+  {
+    num: '01',
+    title: 'Clear problem, fixed boundary.',
+    body: 'We start with a short call or a WhatsApp thread: what your team does today, and what has to change. You get a plain written scope before any code starts. What is in, what is out, and how we both know it is done.',
+  },
+  {
+    num: '02',
+    title: 'Working builds every few days.',
+    body: 'Focused internal tools and dashboards usually ship in one to three weeks. Larger multi-role web apps take four to six. A live staging link goes up early, so feedback happens against running software instead of slide decks.',
+  },
+  {
+    num: '03',
+    title: 'Code you own, deployed and running.',
+    body: 'Production deploy on Vercel or your own host, the full repository, database and auth connected, and a short walkthrough so your team can run it without me for routine edits.',
+  },
+];
+
+type Video = {
+  youtubeId: string;
+  title: string;
+  published: string;
+  description: string;
+  poster: string;
+  url: string;
+};
+
+// Curated copy for known episodes; new uploads fall back to their own
+// YouTube title/description so the carousel adds them with no code change.
+const CURATED: Record<string, { name: string; quote: string; body: string; tags: string[]; poster: string }> = {
+  _VKI3wXffFc: {
+    name: 'HyperFrames',
+    quote: 'this video was not made in a video editor. it was written as code.',
+    body: 'Episode one of a series breaking down the tools behind the work. HTML and CSS scenes, GSAP motion, rendered to a real MP4.',
+    tags: ['HyperFrames', 'GSAP', 'HTML \u2192 MP4'],
+    poster: 'https://i.ytimg.com/vi/_VKI3wXffFc/hqdefault.jpg',
+  },
+  _ny4JVg91yE: {
+    name: 'GSAP',
+    quote: 'same distance. same time. one feels dead.',
+    body: 'Episode two, demonstrated live: an easing race, a fifty-dot stagger, a timeline scrubbed backwards, and split text.',
+    tags: ['GSAP', 'Easing', 'Stagger'],
+    poster: 'https://i.ytimg.com/vi/_ny4JVg91yE/hqdefault.jpg',
+  },
+};
+
+const FALLBACK_VIDEOS: Video[] = [
+  { youtubeId: '_ny4JVg91yE', title: 'same distance. same time. one feels dead.', published: '2026-12-20', description: '', poster: 'https://i.ytimg.com/vi/_ny4JVg91yE/hqdefault.jpg', url: 'https://www.youtube.com/shorts/_ny4JVg91yE' },
+  { youtubeId: '_VKI3wXffFc', title: 'this video was not made in a video editor', published: '2026-12-20', description: '', poster: 'https://i.ytimg.com/vi/_VKI3wXffFc/hqdefault.jpg', url: 'https://www.youtube.com/shorts/_VKI3wXffFc' },
+];
+
+const CHANNEL_ID = 'UCHrrZjLmFp8bIDKBsSOneQw';
+const decode = (s: string) =>
+  s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+// RSS lists every upload, long-form included. Only a Short has a vertical
+// oardefault poster (verified 200 ep01/ep02, 404 long-form), so that is
+// the Shorts filter here and in /api/videos; curated episodes always stay.
+async function isShort(id: string) {
+  if (CURATED[id]) return true;
+  try {
+    const res = await fetch(`https://i.ytimg.com/vi/${id}/oardefault.jpg`, { method: 'HEAD' });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// Build-time seed from the public RSS feed (latest first). The client then
+// refreshes from /api/videos so new Shorts appear without a redeploy.
+async function fetchLatestVideos(): Promise<Video[]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
+    if (!res.ok) return FALLBACK_VIDEOS;
+    const xml = await res.text();
+    const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].slice(0, 12);
+    const uploads = entries.flatMap(([, entry]) => {
+      const id = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
+      if (!id) return [];
+      const title = decode(entry.match(/<title>([^<]+)<\/title>/)?.[1] ?? 'Latest video');
+      const published = entry.match(/<published>([^<]+)<\/published>/)?.[1] ?? '';
+      const description = decode(entry.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1] ?? '');
+      return [{
+        youtubeId: id,
+        title,
+        published,
+        description,
+        poster: CURATED[id]?.poster ?? `https://i.ytimg.com/vi/${id}/oardefault.jpg`,
+        url: `https://www.youtube.com/shorts/${id}`,
+      }];
+    });
+    const flags = await Promise.all(uploads.map((v) => isShort(v.youtubeId)));
+    const videos = uploads.filter((_, i) => flags[i]);
+    return videos.length ? videos : FALLBACK_VIDEOS;
+  } catch {
+    return FALLBACK_VIDEOS;
+  }
+}
+
+const VIDEOS = await fetchLatestVideos();
+const fmtDate = (iso: string) =>
+  iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+const ABOUT_FACTS = [
+  { label: 'Based in', value: 'Bhopal, India' },
+  { label: 'Works with', value: 'Small teams, direct' },
+  { label: 'Deploys to', value: 'Vercel or your host' },
+  { label: 'Builds in', value: 'React, Next.js, TypeScript, Supabase' },
+];
+
+const CONTACT = [
+  { label: 'WhatsApp', value: '+91 7000161770', href: 'https://wa.me/917000161770' },
+  { label: 'Email', value: 'aayamsss@gmail.com', href: 'mailto:aayamsss@gmail.com' },
+  { label: 'GitHub', value: 'github.com/Aayamz', href: 'https://github.com/Aayamz' },
+  { label: 'LinkedIn', value: 'linkedin.com/in/aayam', href: 'https://www.linkedin.com/in/aayam' },
+  { label: 'Portfolio', value: 'aayamsoni.vercel.app', href: 'https://aayamsoni.vercel.app' },
+];
+
+const ICONS = {
+  github:
+    'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+  linkedin:
+    'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  whatsapp:
+    'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z',
+};
+
+const SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/Aayamz', path: ICONS.github },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aayam', path: ICONS.linkedin },
+  { label: 'WhatsApp', href: 'https://wa.me/917000161770', path: ICONS.whatsapp },
+];
+
+const NAV = [
+  { label: 'Work', href: '#work', current: true },
+  { label: 'Videos', href: '#videos' },
+  { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+
+const first = PROJECTS[0];
 ---
 
 <BaseLayout
   title="Aayam Soni — Full-Stack Developer"
   description="Full-stack developer building web apps, dashboards, AI tools, and internal systems for small teams. Click into three live demos: U&, Student Experience Dashboard, and AURIC PRO."
 >
-  <Nav />
-  <main id="main-content">
-    <Hero />
-    <Products />
-    <Videos />
-    <Process />
-  </main>
-  <Footer />
+  <div class="ph-page">
+    <section class="ph-hero" aria-label="Aayam Soni portfolio hero">
+      <div class="ph-frame">
+        <div class="ph-stage">
+          <div class="ph-glows" aria-hidden="true">
+            {
+              PROJECTS.map((item, index) => (
+                <div
+                  class={index === 0 ? 'ph-glow is-on' : 'ph-glow'}
+                  style={`background: radial-gradient(ellipse 32% 30% at 50% 74%, ${item.glow}7a, transparent 72%)`}
+                />
+              ))
+            }
+          </div>
+
+          <nav class="ph-nav" aria-label="Portfolio">
+            <ul>
+              {
+                NAV.map((item) => (
+                  <li>
+                    <a href={item.href} class={item.current ? 'is-current' : undefined}>{item.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+            <a class="ph-nav-cta" href="mailto:aayamsss@gmail.com">
+              Get in touch
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M9 7h8v8" /></svg>
+            </a>
+          </nav>
+
+          <p class="ph-kicker">I build web apps, dashboards and AI tools for small teams</p>
+
+          <h1 class="ph-title">Aayam Soni</h1>
+
+          <div class="ph-cast">
+            {
+              PROJECTS.map((item, index) => (
+                <button
+                  type="button"
+                  class="ph-figure"
+                  data-role={index === 0 ? 'center' : index === 1 ? 'right' : 'left'}
+                  data-portrait={item.portrait ? 'true' : undefined}
+                  data-name={item.name}
+                  data-line={item.line}
+                  data-url={item.url}
+                  aria-label={`Show ${item.name}`}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                >
+                  {item.shots
+                    ? item.shots.map((src) => <img src={src} alt={`${item.name} on screen`} />)
+                    : <img src={item.shot} alt={`${item.name} on screen`} />}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="ph-lead">
+            <p>Three builds, each carried end to end: the interface, the data behind it, and the thing that keeps it running.</p>
+            <div class="ph-actions">
+              <a class="ph-cta" href={first.url} target="_blank" rel="noreferrer">
+                Open <span data-ph-cta-name>{first.name}</span> live
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M9 7h8v8" /></svg>
+              </a>
+              <ul class="ph-social">
+                {
+                  SOCIALS.map((item) => (
+                    <li>
+                      <a href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.path} /></svg>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="ph-about" aria-live="polite">
+            <p class="ph-count"><span aria-hidden="true"></span><span data-ph-count>{pad(1)} / {pad(PROJECTS.length)}</span></p>
+            <p class="ph-name">{first.name}</p>
+            <p class="ph-work">{first.line}</p>
+          </div>
+        </div>
+
+        <div class="ph-notch">
+          <span class="ph-dot" aria-hidden="true"></span>
+          <span>Aayam Soni</span>
+        </div>
+
+        <a class="ph-tab" href="#work" aria-label="Scroll to the work">
+          <svg class="ph-tab-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+        </a>
+
+        <button type="button" class="ph-turn ph-turn--prev" aria-label="Previous project" data-ph-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button type="button" class="ph-turn ph-turn--next" aria-label="Next project" data-ph-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="pf-work" id="work" aria-labelledby="pf-work-title">
+      <header class="pf-head">
+        <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span>Work</p>
+        <h2 class="pf-h2" id="pf-work-title">Three things that actually run.</h2>
+        <p class="pf-lede">Each one opens the real build, not a mockup. All three are live right now.</p>
+      </header>
+
+      <div class="pf-works">
+        {
+          WORK.map((item, index) => (
+            <article class={index % 2 === 1 ? 'pf-work-card is-flipped' : 'pf-work-card'}>
+              <div class={`pf-plate pf-plate--${item.shotKind}`}>
+                <img class="pf-shot" src={item.shot} alt={item.alt} loading="lazy" decoding="async" />
+              </div>
+              <div class="pf-work-body">
+                <p class="pf-eyebrow pf-eyebrow--small">
+                  <span class="pf-num">{item.num}</span>
+                  {item.kind}
+                </p>
+                <h3 class="pf-h3">{item.name}</h3>
+                <p class="pf-p">{item.summary}</p>
+                <dl class="pf-facts">
+                  <div>
+                    <dt>Who it was for</dt>
+                    <dd>{item.who}</dd>
+                  </div>
+                  <div>
+                    <dt>The hard part</dt>
+                    <dd>{item.hard}</dd>
+                  </div>
+                </dl>
+                <ul class="pf-stack">
+                  {item.stack.map((tech) => <li>{tech}</li>)}
+                </ul>
+                <p class="pf-cta-row">
+                  <a class="pf-link" href={item.url} target="_blank" rel="noreferrer">
+                    {item.cta}
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+                  </a>
+                  {item.note ? <span class="pf-note">{item.note}</span> : null}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pf-videos" id="videos" aria-labelledby="pf-videos-title">
+      <header class="pf-head pf-head--split">
+        <div>
+          <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span>Videos</p>
+          <h2 class="pf-h2" id="pf-videos-title">Motion graphics, written as code.</h2>
+        </div>
+        <p class="pf-aside">Latest Shorts from <a href="https://www.youtube.com/@AayamSoni" target="_blank" rel="noreferrer">@AayamSoni</a>, added automatically as they post.</p>
+      </header>
+      <div class="pf-video-carousel">
+        <div class="pf-video-nav">
+          <button type="button" data-video-prev aria-label="Previous video">&#8592;</button>
+          <button type="button" data-video-next aria-label="Next video">&#8594;</button>
+        </div>
+        <div class="pf-video-grid" data-video-track>
+          {
+            VIDEOS.map((video, index) => {
+              const curated = CURATED[video.youtubeId];
+              return (
+                <article class="pf-video-card" data-video-id={video.youtubeId}>
+                  <div class="pf-video-plate">
+                    <div class="pf-video-frame" style="aspect-ratio: 9 / 16">
+                      <a class="pf-video-facade" href={video.url} target="_blank" rel="noreferrer" aria-label={`Play: ${video.title}`}>
+                        <img src={video.poster} alt={`${video.title}, video thumbnail`} loading="eager" decoding="async" />
+                        <span class="pf-video-play" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="pf-video-body">
+                    <p class="pf-eyebrow pf-eyebrow--small">
+                      {index === 0 ? <span class="pf-latest-badge">Latest</span> : <span class="pf-num">{pad(index + 1)}</span>}
+                      {fmtDate(video.published)}
+                    </p>
+                    <h3 class="pf-h3">{curated?.name ?? video.title}</h3>
+                    {curated ? <p class="pf-quote">&ldquo;{curated.quote}&rdquo;</p> : null}
+                    <p class="pf-p">{curated?.body ?? video.description.split('\n')[0]}</p>
+                    {curated ? (
+                      <ul class="pf-stack">{curated.tags.map((tag) => <li>{tag}</li>)}</ul>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-process" id="process" aria-labelledby="pf-process-title">
+      <header class="pf-head">
+        <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span>Process</p>
+        <h2 class="pf-h2" id="pf-process-title">How working together goes.</h2>
+        <p class="pf-lede">No account managers, no vague retainers. You talk to the person building and deploying the software.</p>
+      </header>
+      <ol class="pf-steps">
+        {
+          PROCESS.map((step) => (
+            <li>
+              <span class="pf-step-num">{step.num}</span>
+              <h3 class="pf-h3 pf-h3--sm">{step.title}</h3>
+              <p class="pf-p">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="pf-about" id="about" aria-labelledby="pf-about-title">
+      <header class="pf-about-head">
+        <p class="pf-eyebrow"><span class="pf-dot" aria-hidden="true"></span>About</p>
+        <h2 class="pf-h2" id="pf-about-title">I build the whole thing, then hand it over running.</h2>
+      </header>
+      <div class="pf-about-body">
+        <div class="pf-about-copy">
+          <p class="pf-p">
+            I build web apps, dashboards and AI tools for small teams: internal tools a team opens
+            every morning, and client-facing apps that have to feel quick on a phone.
+          </p>
+          <p class="pf-p">
+            I came up through operations and support rather than a design studio: helpdesk queues,
+            grievances, customer calls, and a small gifting company I co-founded and ran for three
+            years. That is where I learned what a tool has to survive on a Monday morning.
+          </p>
+          <p class="pf-p">
+            I build with AI coding agents in the loop, review what they produce, and deploy it myself.
+            The person who scopes the work is the person who ships it, and the person you message when
+            something needs changing.
+          </p>
+        </div>
+        <ul class="pf-fact-list">
+          {
+            ABOUT_FACTS.map((fact) => (
+              <li>
+                <span>{fact.label}</span>
+                <strong>{fact.value}</strong>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="pf-not">
+        <p class="pf-not-title">What I am not</p>
+        <ul>
+          <li>A design agency</li>
+          <li>A staffing shop</li>
+          <li>Someone promising a design system in a week</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pf-contact" id="contact" aria-labelledby="pf-contact-title">
+      <div class="pf-contact-inner">
+        <p class="pf-eyebrow pf-eyebrow--light"><span class="pf-dot" aria-hidden="true"></span>Contact</p>
+        <h2 class="pf-h2 pf-h2--light" id="pf-contact-title">Have something to build?</h2>
+        <p class="pf-p pf-p--light">
+          Fastest reply is WhatsApp. Send a short note on what your team needs, and I will tell you
+          whether it is a good fit and what a realistic timeline looks like.
+        </p>
+        <ul class="pf-contact-list">
+          {
+            CONTACT.map((row) => (
+              <li>
+                <a href={row.href} target={row.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+                  <span class="pf-contact-label">{row.label}</span>
+                  <span class="pf-contact-value">{row.value}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <footer class="pf-footer">
+      <p>© 2026 Aayam Soni · Bhopal, India</p>
+      <p>Web apps, dashboards and AI tools for small teams.</p>
+    </footer>
+  </div>
 </BaseLayout>
+
+<script type="application/json" id="curated-videos" set:html={JSON.stringify(CURATED)}></script>
+<script>
+  const frame = document.querySelector('.ph-frame');
+
+  if (frame) {
+    const figures = Array.from(frame.querySelectorAll('.ph-figure'));
+    const glows = Array.from(frame.querySelectorAll('.ph-glow'));
+    const count = frame.querySelector('[data-ph-count]');
+    const nameEl = frame.querySelector('.ph-name');
+    const workEl = frame.querySelector('.ph-work');
+    const cta = frame.querySelector('.ph-cta');
+    const ctaName = frame.querySelector('[data-ph-cta-name]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let active = 0;
+    let paused = false;
+    let hovering = false;
+    let timer = 0;
+    let resume = 0;
+    let touchX = null;
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    function render() {
+      figures.forEach((fig, index) => {
+        const offset = (index - active + figures.length) % figures.length;
+        fig.dataset.role = offset === 0 ? 'center' : offset === 1 ? 'right' : 'left';
+        fig.setAttribute('aria-pressed', offset === 0 ? 'true' : 'false');
+      });
+
+      glows.forEach((glow, index) => glow.classList.toggle('is-on', index === active));
+
+      const fig = figures[active];
+      if (!fig) return;
+
+      if (count) count.textContent = `${pad(active + 1)} / ${pad(figures.length)}`;
+      if (nameEl) nameEl.textContent = fig.dataset.name || '';
+      if (workEl) workEl.textContent = fig.dataset.line || '';
+      if (cta) cta.setAttribute('href', fig.dataset.url || '#');
+      if (ctaName) ctaName.textContent = fig.dataset.name || '';
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (paused || reduced || figures.length < 2) return;
+      timer = window.setTimeout(() => {
+        active = (active + 1) % figures.length;
+        render();
+        schedule();
+      }, 6000);
+    }
+
+    // any deliberate pick or step holds the carousel long enough to actually look
+    function hold() {
+      paused = true;
+      window.clearTimeout(timer);
+      window.clearTimeout(resume);
+      resume = window.setTimeout(() => {
+        if (hovering) return;
+        paused = false;
+        schedule();
+      }, 12000);
+    }
+
+    function go(step) {
+      active = (active + step + figures.length) % figures.length;
+      render();
+      hold();
+    }
+
+    figures.forEach((fig, index) => {
+      fig.addEventListener('click', () => {
+        active = index;
+        render();
+        hold();
+      });
+    });
+
+    frame.querySelector('[data-ph-prev]')?.addEventListener('click', () => go(-1));
+    frame.querySelector('[data-ph-next]')?.addEventListener('click', () => go(1));
+
+    frame.addEventListener('pointerenter', () => {
+      hovering = true;
+      paused = true;
+      window.clearTimeout(timer);
+    });
+
+    frame.addEventListener('pointerleave', () => {
+      hovering = false;
+      paused = false;
+      schedule();
+    });
+
+    frame.addEventListener('touchstart', (event) => {
+      touchX = event.touches[0]?.clientX ?? null;
+    }, { passive: true });
+
+    frame.addEventListener('touchend', (event) => {
+      const end = event.changedTouches[0]?.clientX ?? null;
+      const start = touchX;
+      touchX = null;
+      if (start === null || end === null) return;
+      if (Math.abs(end - start) > 40) go(end < start ? 1 : -1);
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') go(-1);
+      if (event.key === 'ArrowRight') go(1);
+    });
+
+    render();
+    schedule();
+  }
+  // Videos carousel: nav + auto-refresh latest Shorts from /api/videos
+  const track = document.querySelector('[data-video-track]');
+  if (track) {
+    let videoIndex = 0;
+    const moveVideos = (dir) => {
+      const cards = track.children.length;
+      const card = track.children[0];
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).gap) || 24;
+      const step = card.getBoundingClientRect().width + gap;
+      const visible = Math.max(1, Math.floor(track.parentElement.clientWidth / step));
+      videoIndex = Math.min(Math.max(0, videoIndex + dir), Math.max(0, cards - visible));
+      track.style.transform = `translateX(${-videoIndex * step}px)`;
+    };
+    document.querySelector('[data-video-prev]')?.addEventListener('click', () => moveVideos(-1));
+    document.querySelector('[data-video-next]')?.addEventListener('click', () => moveVideos(1));
+    let videoTouchX = null;
+    track.addEventListener('touchstart', (e) => { videoTouchX = e.touches[0]?.clientX ?? null; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      const end = e.changedTouches[0]?.clientX ?? null;
+      if (videoTouchX === null || end === null) return;
+      if (Math.abs(end - videoTouchX) > 40) moveVideos(end < videoTouchX ? 1 : -1);
+      videoTouchX = null;
+    });
+
+    fetch('/api/videos')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data?.videos?.length) return;
+        const current = Array.from(track.querySelectorAll('[data-video-id]')).map((el) => el.dataset.videoId);
+        const incoming = data.videos.map((v) => v.youtubeId);
+        if (JSON.stringify(current) === JSON.stringify(incoming)) return;
+        // Keep curated copy/posters for known episodes when a new Short
+        // triggers this rebuild; escape everything from the feed.
+        const curated = JSON.parse(document.getElementById('curated-videos')?.textContent || '{}');
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        track.innerHTML = data.videos.map((v, i) => {
+          const c = curated[v.youtubeId];
+          const firstLine = (v.description || '').split('\n')[0];
+          const body = c?.body ?? (firstLine.length > 140 ? `${firstLine.slice(0, 137)}...` : firstLine);
+          return `
+          <article class="pf-video-card" data-video-id="${esc(v.youtubeId)}">
+            <div class="pf-video-plate"><div class="pf-video-frame" style="aspect-ratio: 9 / 16">
+              <a class="pf-video-facade" href="${esc(v.url)}" target="_blank" rel="noreferrer" aria-label="Play: ${esc(v.title)}">
+                <img src="${esc(c?.poster ?? v.poster)}" alt="${esc(v.title)}, video thumbnail" loading="lazy" decoding="async" />
+                <span class="pf-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+              </a></div></div>
+            <div class="pf-video-body">
+              <p class="pf-eyebrow pf-eyebrow--small">${i === 0 ? '<span class="pf-latest-badge">Latest</span>' : ''} ${v.published ? new Date(v.published).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</p>
+              <h3 class="pf-h3">${esc(c?.name ?? v.title)}</h3>
+              ${c ? `<p class="pf-quote">&ldquo;${esc(c.quote)}&rdquo;</p>` : ''}
+              <p class="pf-p">${esc(body)}</p>
+              ${c ? `<ul class="pf-stack">${c.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}
+            </div>
+          </article>`;
+        }).join('');
+      })
+      .catch(() => {});
+  }
+
+</script>
