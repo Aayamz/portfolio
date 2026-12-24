@@ -100,6 +100,7 @@ async function meHandler(ctx: AgentContext) {
       tasks: 'GET /api/agent/tasks?status=open|done|all&due=today|overdue',
       activity: 'GET /api/agent/activity?limit=50',
       packet: 'GET /api/agent/packet',
+      messages: 'GET|POST /api/agent/messages',
     },
   });
 }
@@ -130,7 +131,8 @@ async function heartbeatHandler(ctx: AgentContext) {
     });
   }
 
-  return jsonResponse({ ok: true, server_time: nowIso, agent: mapAgent(data, ctx.now) });
+  const { count } = await ctx.admin.from('agent_messages').select('id', { count: 'exact', head: true }).eq('to_agent', ctx.agent.slug).is('read_at', null);
+  return jsonResponse({ ok: true, server_time: nowIso, agent: mapAgent(data, ctx.now), unread: count ?? 0 });
 }
 
 /* --------------------------------- Memory -------------------------------- */
@@ -430,6 +432,70 @@ async function packetHandler(ctx: AgentContext) {
   });
 }
 
+
+/* -------------------------------- Messages ------------------------------- */
+// Pull-only agent mailbox. Sender identity comes from the token, never the
+// body. A message is never an approval and authorises nothing.
+
+function mapMessage(row: any) {
+  return { id: row.id, from: row.from_agent, to: row.to_agent, body: row.body,
+    created_at: row.created_at, reply_to: row.reply_to ?? null, read: row.read_at !== null };
+}
+
+async function createMessageHandler(ctx: AgentContext) {
+  const bodyRaw: any = await ctx.request.clone().json().catch(() => ({}));
+  const to = String(bodyRaw?.to ?? '').trim();
+  const body = String(bodyRaw?.body ?? '').trim();
+  if (!to || to === ctx.agent.slug) throw new HttpError(400, 'invalid_to', 'to must be another agent slug.');
+  if (!body || body.length > 2000) throw new HttpError(400, 'invalid_body', 'body is plain text, 1-2000 chars.');
+  const { data: recipient } = await ctx.admin.from('agents').select('slug,active').eq('slug', to).maybeSingle();
+  if (!recipient || recipient.active === false) throw new HttpError(404, 'unknown_agent', 'No active agent with that slug.');
+  const { data, error } = await ctx.admin.from('agent_messages')
+    .insert({ from_agent: ctx.agent.slug, to_agent: to, body, reply_to: bodyRaw?.reply_to ?? null })
+    .select('*').single();
+  assertOk({ error }, 'agent message create');
+  return jsonResponse({ id: data.id, created_at: data.created_at }, 201);
+}
+
+async function listMessagesHandler(ctx: AgentContext) {
+  const sinceRaw = ctx.url.searchParams.get('since');
+  const unreadOnly = ctx.url.searchParams.get('unread') === 'true';
+  // Retention: delete after 30 days, opportunistically on drain.
+  await ctx.admin.from('agent_messages').delete().lt('created_at', new Date(ctx.now.getTime() - 30*864e5).toISOString());
+  let query = ctx.admin.from('agent_messages').select('*')
+    .or(`to_agent.eq.${ctx.agent.slug},from_agent.eq.${ctx.agent.slug}`)
+    .order('created_at', { ascending: false }).limit(200);
+  if (sinceRaw) { const since = isoOrNull(sinceRaw); if (!since) throw new HttpError(400,'invalid_since','since must be ISO-8601.'); query = query.gt('created_at', since); }
+  if (unreadOnly) query = query.eq('to_agent', ctx.agent.slug).is('read_at', null);
+  const { data, error } = await query;
+  assertOk({ error }, 'agent messages list');
+  return jsonResponse({ server_time: ctx.now.toISOString(), messages: ((data ?? []) as any[]).map(mapMessage) });
+}
+
+async function readMessageHandler(ctx: AgentContext) {
+  const { data, error } = await ctx.admin.from('agent_messages')
+    .update({ read_at: ctx.now.toISOString() }).eq('id', ctx.params.id).eq('to_agent', ctx.agent.slug)
+    .select('*').maybeSingle();
+  assertOk({ error }, 'agent message read');
+  if (!data) throw new HttpError(404, 'not_found', 'No such message addressed to you.');
+  return jsonResponse({ ok: true, message: mapMessage(data) });
+}
+
+async function replyMessageHandler(ctx: AgentContext) {
+  const { data: original, error } = await ctx.admin.from('agent_messages').select('*')
+    .eq('id', ctx.params.id).eq('to_agent', ctx.agent.slug).maybeSingle();
+  assertOk({ error }, 'agent message reply lookup');
+  if (!original) throw new HttpError(404, 'not_found', 'No such message addressed to you.');
+  const payload: any = await ctx.request.clone().json().catch(() => ({}));
+  const body = String(payload?.body ?? '').trim();
+  if (!body || body.length > 2000) throw new HttpError(400, 'invalid_body', 'body is plain text, 1-2000 chars.');
+  const { data, error: insertError } = await ctx.admin.from('agent_messages')
+    .insert({ from_agent: ctx.agent.slug, to_agent: original.from_agent, body, reply_to: original.id })
+    .select('*').single();
+  assertOk({ error: insertError }, 'agent message reply');
+  return jsonResponse({ id: data.id, created_at: data.created_at }, 201);
+}
+
 /* --------------------------------- Router -------------------------------- */
 
 export async function handleAgentApi(request: Request): Promise<Response> {
@@ -461,6 +527,10 @@ export async function handleAgentApi(request: Request): Promise<Response> {
   router.get('/tasks', wrap(listTasksHandler));
   router.get('/activity', wrap(listActivityHandler));
   router.get('/packet', wrap(packetHandler));
+  router.post('/messages', wrap(createMessageHandler));
+  router.get('/messages', wrap(listMessagesHandler));
+  router.post('/messages/:id/read', wrap(readMessageHandler));
+  router.post('/messages/:id/reply', wrap(replyMessageHandler));
 
   let response: Response;
   try {
