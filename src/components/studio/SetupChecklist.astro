@@ -1,0 +1,87 @@
+---
+// Shown on every /studio page until the Supabase environment is configured.
+// The middleware lets unconfigured requests through so this stays readable
+// instead of bouncing to GitHub OAuth.
+
+interface Props {
+  missing?: string[];
+}
+
+const missing = Astro.props.missing ?? [];
+
+const ENV_HINTS: Record<string, string> = {
+  SUPABASE_URL: 'Project URL from Supabase — Project Settings → API.',
+  SUPABASE_ANON_KEY: 'Anon / publishable key from the same settings screen.',
+  SUPABASE_SERVICE_ROLE_KEY: 'Service-role key. Server-side only — never expose it to the browser.',
+};
+---
+
+<div class="st-boot">
+  <div class="st-boot-card st-card st-setup">
+    <div class="st-boot-brand">
+      <span class="st-brand-mark" aria-hidden="true">S</span>
+      <span class="st-brand-text">
+        <span class="st-brand-name">Studio</span>
+        <span class="st-brand-sub">Command Center</span>
+      </span>
+    </div>
+
+    <p class="st-eyebrow">Private command center</p>
+    <h1 class="st-h2">Studio is not configured yet</h1>
+    <p class="st-muted">
+      The app is wired and ready, but the server needs Supabase credentials before it can sign you in or load
+      your tasks, plans, goals, money, prospects and approvals.
+    </p>
+
+    {
+      missing.length > 0 ? (
+        <div class="st-setup-block">
+          <h2 class="st-subtitle">Missing environment variables</h2>
+          <ul class="st-setup-list">
+            {missing.map((name) => (
+              <li>
+                <code class="st-inline-code">{name}</code>
+                <span>{ENV_HINTS[name] ?? 'Required by the studio server.'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null
+    }
+
+    <div class="st-setup-block">
+      <h2 class="st-subtitle">Finish setup</h2>
+      <ol class="st-setup-steps">
+        <li>
+          <strong>Create the tables.</strong> Run
+          <code class="st-inline-code">supabase/migrations/20261224000000_studio_init.sql</code> in the Supabase SQL
+          editor, then optionally <code class="st-inline-code">supabase/seed.sql</code>.
+        </li>
+        <li>
+          <strong>Create <code class="st-inline-code">.env</code></strong> in the project root with the Supabase
+          values above. Use <code class="st-inline-code">.env.example</code> as a template.
+        </li>
+        <li>
+          <strong>Enable GitHub sign-in</strong> in Supabase Auth → Providers → GitHub, and allow
+          <code class="st-inline-code">{'{origin}'}/api/studio/auth/callback</code> as a redirect URL.
+        </li>
+        <li>
+          <strong>Restart the dev server</strong> with
+          <code class="st-inline-code">npx astro dev --background</code> and reload this page.
+        </li>
+      </ol>
+    </div>
+
+    <p class="st-hint">
+      Optional: <code class="st-inline-code">STUDIO_ALLOWED_GITHUB_LOGIN</code> (defaults to
+      <code class="st-inline-code">Aayamz</code>) or <code class="st-inline-code">STUDIO_ALLOWED_GITHUB_ID</code> to
+      pin the single allowed GitHub account, <code class="st-inline-code">APP_ORIGIN</code> behind a proxy, and
+      <code class="st-inline-code">VAPID_PUBLIC_KEY</code> /
+      <code class="st-inline-code">VAPID_PRIVATE_KEY</code> for push notifications.
+    </p>
+
+    <p class="st-hint">
+      <a class="st-link" href="/">← Back to the public portfolio</a>
+    </p>
+  </div>
+</div>

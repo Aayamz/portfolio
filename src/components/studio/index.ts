@@ -1,0 +1,13 @@
+export { GoalsTab } from './Goals';
+export { MoneyTab } from './Money';
+export { ProspectsTab } from './Prospects';
+export { ApprovalsTab } from './Approvals';
+export { InboxTab } from './Inbox';
+export { AgentsTab } from './Agents';
+export { ActivityTab } from './ActivityTab';
+export { MemoryTab } from './Memory';
+export { OverviewTab } from './Overview';
+export { TasksTab } from './Tasks';
+export { PlansTab } from './Plans';
+export { App } from './App';
+export { default as StudioMount } from './StudioMount';

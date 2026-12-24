@@ -15,5 +15,14 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react(), sitemap()]
+  integrations: [
+    react(),
+    sitemap({
+      // /studio is private and unlinked; keep it (and API routes) out of the sitemap.
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !pathname.startsWith('/studio') && !pathname.startsWith('/api/');
+      },
+    }),
+  ],
 });

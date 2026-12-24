@@ -1,0 +1,64 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import SetupChecklist from '../../components/studio/SetupChecklist.astro';
+import { getMissingSupabaseEnv, isSupabaseConfigured } from '../../server/env';
+
+export const prerender = false;
+
+const configured = isSupabaseConfigured();
+const missing = configured ? [] : getMissingSupabaseEnv();
+const errorCode = Astro.url.searchParams.get('error');
+
+const ERROR_MESSAGES: Record<string, string> = {
+  not_allowed: 'That GitHub account is not on the studio allowlist. Sign in with the owner account instead.',
+  oauth_denied: 'GitHub sign-in was cancelled before it finished. Try again when you are ready.',
+  oauth_missing_code: 'GitHub did not return an authorization code. Start the sign-in again.',
+  oauth_exchange: 'GitHub sign-in could not be completed. Start again, or check the Supabase GitHub provider settings.',
+  oauth_start: 'The studio could not start GitHub sign-in. Check the Supabase GitHub provider settings and try again.',
+};
+const errorMessage = errorCode ? (ERROR_MESSAGES[errorCode] ?? 'Sign-in could not be completed. Try again.') : null;
+---
+
+<StudioLayout title="Sign in · Studio">
+  {
+    !configured ? (
+      <SetupChecklist missing={missing} />
+    ) : (
+      <div class="st-boot">
+        <div class="st-boot-card st-card st-login-card">
+          <div class="st-boot-brand">
+            <span class="st-brand-mark" aria-hidden="true">S</span>
+            <span class="st-brand-text">
+              <span class="st-brand-name">Studio</span>
+              <span class="st-brand-sub">Command Center</span>
+            </span>
+          </div>
+
+          <p class="st-eyebrow">Private command center</p>
+          <h1 class="st-h2">Sign in to Studio</h1>
+          <p class="st-muted">
+            This workspace is private. Use the allowlisted GitHub account to open your tasks, plans, goals, money targets,
+            prospects, approvals and agents.
+          </p>
+
+          {errorMessage ? (
+            <p class="st-login-error" role="alert">
+              {errorMessage}
+            </p>
+          ) : null}
+
+          <a class="st-btn st-btn-primary st-btn-lg st-btn-block" href="/api/studio/auth/login">
+            Continue with GitHub
+          </a>
+
+          <p class="st-hint st-login-hint">
+            Only GitHub sign-in is supported. Your session lives in secure, same-site cookies on this device.
+          </p>
+          <p class="st-hint st-login-back">
+            <a class="st-link" href="/">← Back to the public portfolio</a>
+          </p>
+        </div>
+      </div>
+    )
+  }
+</StudioLayout>

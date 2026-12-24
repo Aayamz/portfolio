@@ -1,0 +1,37 @@
+{
+  "name": "Aayam Studio",
+  "short_name": "Aayam Studio",
+  "description": "Aayam's private command center",
+  "start_url": "/studio",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [
+    {
+      "src": "/studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/studio/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/studio/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/studio/icons/badge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "portrait",
+  "display_overrides": {
+    "prefer_column": false,
+    "prefer_reduced_motion": false
+  }
+}
