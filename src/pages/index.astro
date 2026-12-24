@@ -558,16 +558,16 @@ const first = PROJECTS[0];
 
 <script type="application/json" id="curated-videos" set:html={JSON.stringify(CURATED)}></script>
 <script>
-  const frame = document.querySelector('.ph-frame');
+  const frame = document.querySelector<HTMLElement>('.ph-frame');
 
   if (frame) {
-    const figures = Array.from(frame.querySelectorAll('.ph-figure'));
-    const glows = Array.from(frame.querySelectorAll('.ph-glow'));
-    const count = frame.querySelector('[data-ph-count]');
-    const nameEl = frame.querySelector('.ph-name');
-    const workEl = frame.querySelector('.ph-work');
-    const cta = frame.querySelector('.ph-cta');
-    const ctaName = frame.querySelector('[data-ph-cta-name]');
+    const figures = Array.from(frame.querySelectorAll<HTMLElement>('.ph-figure'));
+    const glows = Array.from(frame.querySelectorAll<HTMLElement>('.ph-glow'));
+    const count = frame.querySelector<HTMLElement>('[data-ph-count]');
+    const nameEl = frame.querySelector<HTMLElement>('.ph-name');
+    const workEl = frame.querySelector<HTMLElement>('.ph-work');
+    const cta = frame.querySelector<HTMLAnchorElement>('.ph-cta');
+    const ctaName = frame.querySelector<HTMLElement>('[data-ph-cta-name]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let active = 0;
@@ -575,9 +575,9 @@ const first = PROJECTS[0];
     let hovering = false;
     let timer = 0;
     let resume = 0;
-    let touchX = null;
+    let touchX: number | null = null;
 
-    const pad = (n) => String(n).padStart(2, '0');
+    const pad = (n: number) => String(n).padStart(2, '0');
 
     function render() {
       figures.forEach((fig, index) => {
@@ -620,7 +620,7 @@ const first = PROJECTS[0];
       }, 12000);
     }
 
-    function go(step) {
+    function go(step: number) {
       active = (active + step + figures.length) % figures.length;
       render();
       hold();
@@ -670,22 +670,38 @@ const first = PROJECTS[0];
     schedule();
   }
   // Videos carousel: nav + auto-refresh latest Shorts from /api/videos
-  const track = document.querySelector('[data-video-track]');
+  const track = document.querySelector<HTMLElement>('[data-video-track]');
   if (track) {
+    type FeedVideo = {
+      youtubeId: string;
+      url: string;
+      title: string;
+      poster: string;
+      description?: string;
+      published?: string;
+    };
+    type CuratedVideo = {
+      name?: string;
+      body?: string;
+      poster?: string;
+      quote?: string;
+      tags?: string[];
+    };
     let videoIndex = 0;
-    const moveVideos = (dir) => {
+    const moveVideos = (dir: number) => {
       const cards = track.children.length;
       const card = track.children[0];
       if (!card) return;
       const gap = parseFloat(getComputedStyle(track).gap) || 24;
       const step = card.getBoundingClientRect().width + gap;
-      const visible = Math.max(1, Math.floor(track.parentElement.clientWidth / step));
+      const viewport = track.parentElement?.clientWidth ?? window.innerWidth;
+      const visible = Math.max(1, Math.floor(viewport / step));
       videoIndex = Math.min(Math.max(0, videoIndex + dir), Math.max(0, cards - visible));
       track.style.transform = `translateX(${-videoIndex * step}px)`;
     };
     document.querySelector('[data-video-prev]')?.addEventListener('click', () => moveVideos(-1));
     document.querySelector('[data-video-next]')?.addEventListener('click', () => moveVideos(1));
-    let videoTouchX = null;
+    let videoTouchX: number | null = null;
     track.addEventListener('touchstart', (e) => { videoTouchX = e.touches[0]?.clientX ?? null; }, { passive: true });
     track.addEventListener('touchend', (e) => {
       const end = e.changedTouches[0]?.clientX ?? null;
@@ -696,16 +712,18 @@ const first = PROJECTS[0];
 
     fetch('/api/videos')
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
+      .then((data: { videos?: FeedVideo[] } | null) => {
         if (!data?.videos?.length) return;
-        const current = Array.from(track.querySelectorAll('[data-video-id]')).map((el) => el.dataset.videoId);
-        const incoming = data.videos.map((v) => v.youtubeId);
+        const videos = data.videos;
+        const current = Array.from(track.querySelectorAll<HTMLElement>('[data-video-id]')).map((el) => el.dataset.videoId);
+        const incoming = videos.map((v) => v.youtubeId);
         if (JSON.stringify(current) === JSON.stringify(incoming)) return;
         // Keep curated copy/posters for known episodes when a new Short
         // triggers this rebuild; escape everything from the feed.
-        const curated = JSON.parse(document.getElementById('curated-videos')?.textContent || '{}');
-        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        track.innerHTML = data.videos.map((v, i) => {
+        const curated: Record<string, CuratedVideo> = JSON.parse(document.getElementById('curated-videos')?.textContent || '{}');
+        const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c] ?? c);
+        track.innerHTML = videos.map((v, i) => {
           const c = curated[v.youtubeId];
           const firstLine = (v.description || '').split('\n')[0];
           const body = c?.body ?? (firstLine.length > 140 ? `${firstLine.slice(0, 137)}...` : firstLine);
@@ -721,7 +739,7 @@ const first = PROJECTS[0];
               <h3 class="pf-h3">${esc(c?.name ?? v.title)}</h3>
               ${c ? `<p class="pf-quote">&ldquo;${esc(c.quote)}&rdquo;</p>` : ''}
               <p class="pf-p">${esc(body)}</p>
-              ${c ? `<ul class="pf-stack">${c.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}
+              ${c?.tags?.length ? `<ul class="pf-stack">${c.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}
             </div>
           </article>`;
         }).join('');

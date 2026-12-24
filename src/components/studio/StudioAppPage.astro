@@ -1,0 +1,25 @@
+---
+// Shared page body for every studio module route. Server-rendered with
+// `prerender = false` so middleware guards each request at runtime. The React
+// island is client-only because the studio is an authenticated single-page app
+// that boots from /api/studio/bootstrap.
+
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import SetupChecklist from './SetupChecklist.astro';
+import StudioMount from './StudioMount';
+import { getMissingSupabaseEnv, isSupabaseConfigured } from '../../server/env';
+import type { StudioTab } from './context';
+
+interface Props {
+  tab: StudioTab;
+  title: string;
+}
+
+const { tab, title } = Astro.props;
+const configured = isSupabaseConfigured();
+const missing = configured ? [] : getMissingSupabaseEnv();
+---
+
+<StudioLayout title={`${title} · Studio`}>
+  {configured ? <StudioMount client:only="react" initialTab={tab} /> : <SetupChecklist missing={missing} />}
+</StudioLayout>
