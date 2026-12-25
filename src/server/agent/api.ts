@@ -98,6 +98,7 @@ async function meHandler(ctx: AgentContext) {
       approvals: 'GET|POST /api/agent/approvals',
       submissions: 'GET|POST /api/agent/submissions',
       tasks: 'GET /api/agent/tasks?status=open|done|all&due=today|overdue',
+      task_update: 'PATCH /api/agent/tasks/:id {done:boolean} (POST alias; send content-type application/json)',
       activity: 'GET /api/agent/activity?limit=50',
       packet: 'GET /api/agent/packet',
       messages: 'GET|POST /api/agent/messages',
@@ -368,6 +369,19 @@ async function listTasksHandler(ctx: AgentContext) {
   });
 }
 
+
+async function updateTaskHandler(ctx: AgentContext) {
+  const body = await ctx.request.json().catch(() => ({}));
+  if (typeof body?.done !== 'boolean') throw new HttpError(400, 'invalid_done', 'Body must be {done: boolean}.');
+  const { data, error } = await ctx.admin.from('tasks')
+    .update({ done: body.done, completed_at: body.done ? ctx.now.toISOString() : null, updated_at: ctx.now.toISOString() })
+    .eq('id', ctx.params.id).select('*').maybeSingle();
+  assertOk({ error }, 'agent task update');
+  if (!data) throw new HttpError(404, 'task_not_found', 'No task with that id.');
+  await logActivity(ctx.admin, { actor: ctx.agent.name, agent_id: ctx.agent.id, type: body.done ? 'task.completed' : 'task.reopened', entity_type: 'task', entity_id: data.id, summary: `${ctx.agent.name} ${body.done ? 'completed' : 'reopened'} task: ${clip(data.title, 90)}`, payload: {} });
+  return jsonResponse({ task: mapTask(data) });
+}
+
 /* -------------------------------- Activity ------------------------------- */
 
 async function listActivityHandler(ctx: AgentContext) {
@@ -525,6 +539,8 @@ export async function handleAgentApi(request: Request): Promise<Response> {
   router.get('/submissions', wrap(listSubmissionsHandler));
   router.post('/submissions', wrap(createSubmissionHandler));
   router.get('/tasks', wrap(listTasksHandler));
+  router.patch('/tasks/:id', wrap(updateTaskHandler));
+  router.post('/tasks/:id', wrap(updateTaskHandler));
   router.get('/activity', wrap(listActivityHandler));
   router.get('/packet', wrap(packetHandler));
   router.post('/messages', wrap(createMessageHandler));
