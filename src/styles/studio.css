@@ -2060,7 +2060,13 @@ button.st-row-main:hover .st-row-title {
   border-left-color: var(--st-blue);
 }
 
-.st-approval-head,
+.st-approval-head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
 .st-submission-head {
   display: flex;
   flex-direction: column;
@@ -2072,6 +2078,9 @@ button.st-row-main:hover .st-row-title {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+.st-approval-head-main {
+  flex: 1 1 auto;
 }
 .st-approval-tags {
   display: flex;
@@ -2131,8 +2140,10 @@ button.st-row-main:hover .st-row-title {
 
 .st-approval-tools {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 .st-approval-decision {
   display: flex;
